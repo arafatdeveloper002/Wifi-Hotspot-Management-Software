@@ -1,6 +1,15 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
+  <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  OneSignalDeferred.push(async function(OneSignal) {
+    await OneSignal.init({
+      appId: "af1d5bbb-ba31-4e7f-aad0-2862a4117b56",
+    });
+  });
+</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0b2c6b" />
@@ -877,6 +886,43 @@ function openMacHelpModal() {
 }
 function closeMacHelpModal() {
   document.getElementById("macHelpModal").classList.add("hidden");
+}
+    // অ্যাডমিন প্যানেলে লগইন করলে আপনার ফোনকে 'admin' হিসেবে ট্যাগ করা
+function tagDeviceAsAdmin() {
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  OneSignalDeferred.push(async function(OneSignal) {
+    await OneSignal.User.addTag("role", "admin");
+    await OneSignal.Slidedown.promptPush();
+  });
+}
+
+// কাস্টমার রিকোয়েস্ট পাঠালে অ্যাডমিনকে নোটিফিকেশন পাঠানো
+async function sendOneSignalAdminAlert(reqData) {
+  const APP_ID = "YOUR_ONESIGNAL_APP_ID";
+  const REST_API_KEY = "YOUR_REST_API_KEY";
+
+  const message = `নাম: ${reqData.name || "নেই"} | প্যাকেজ: ${reqData.plan_name || "অজানা"} | TrxID: ${reqData.trx_id || "N/A"}`;
+
+  try {
+    await fetch("https://api.onesignal.com/notifications", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json; charset=utf-8",
+        "Authorization": `Basic ${REST_API_KEY}`
+      },
+      body: JSON.stringify({
+        app_id: APP_ID,
+        target_channel: "push",
+        headings: { en: "🔔 নতুন প্যাকেজ রিকোয়েস্ট (ARALINK)" },
+        contents: { en: message },
+        filters: [
+          { field: "tag", key: "role", relation: "=", value: "admin" }
+        ]
+      })
+    });
+  } catch (err) {
+    console.error("OneSignal alert failed:", err);
+  }
 }
     loadPublicPlans();
   </script>
