@@ -12,6 +12,20 @@
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
+    .mac-help-link {
+  display: inline-block;
+  margin-top: 5px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--blue);
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline;
+  font-family: inherit;
+}
+.mac-help-link:hover { color: var(--navy); }
     :root {
       --bg: #f1f7f4;
       --surface: #ffffff;
@@ -259,7 +273,13 @@
               <select id="reqPlanSelect"></select>
             </div>
             <div class="field"><label>পেমেন্ট নোট / TrxID (ঐচ্ছিক)</label><input id="reqNote" placeholder="যেমন: bKash 8X9A12" /></div>
-            <div class="field"><label>ডিভাইস MAC ঠিকানা (ঐচ্ছিক)</label><input id="reqMac" placeholder="AA:BB:CC:DD:EE:FF" /></div>
+            <div class="field">
+  <label>ডিভাইস MAC ঠিকানা (ঐচ্ছিক)</label>
+  <input id="reqMac" placeholder="AA:BB:CC:DD:EE:FF" />
+  <button type="button" class="mac-help-link" onclick="openMacHelpModal()">
+    MAC ঠিকানা কোথায় পাবেন?
+  </button>
+            </div>
           </div>
           <div style="margin-top:14px;">
             <button id="reqSubmitBtn" class="btn btn-primary" style="width:100%;" onclick="submitCustomerRequest()">রিকোয়েস্ট পাঠান</button>
@@ -469,7 +489,29 @@
       </div>
     </div>
   </div>
-
+<div id="macHelpModal" class="modal-backdrop hidden">
+  <div class="modal-card">
+    <h3 style="margin:0 0 6px; color:var(--navy);">ফোনের MAC ঠিকানা কোথায় পাবেন?</h3>
+    <p style="margin:0 0 12px; font-size:13px; color:var(--muted);">
+      সঠিক সংযোগের জন্য <strong>Randomized MAC / Private Address</strong> বন্ধ করে আসল <strong>Device MAC</strong> দিন।
+    </p>
+    <div style="background:var(--surface-soft); border:1px solid var(--border); border-radius:12px; padding:12px; margin-bottom:10px; font-size:13.5px; line-height:1.6;">
+      <strong style="color:var(--green-dark);">Android ফোনে:</strong><br/>
+      ১. <b>Settings → Wi-Fi</b>-এ গিয়ে হটস্পটের পাশের <b>⚙️</b> বা <b>›</b> আইকনে চাপুন।<br/>
+      ২. <b>View more / Advanced</b> → <b>MAC address type</b> থেকে <b>Phone / Device MAC</b> সিলেক্ট করুন।<br/>
+      ৩. নিচে থাকা <b>MAC address</b> (যেমন <code>AA:BB:CC:DD:EE:FF</code>) কপি করুন।
+    </div>
+    <div style="background:var(--surface-soft); border:1px solid var(--border); border-radius:12px; padding:12px; font-size:13.5px; line-height:1.6;">
+      <strong style="color:var(--navy);">iPhone (iOS)-এ:</strong><br/>
+      ১. <b>Settings → Wi-Fi</b>-এ গিয়ে কানেক্ট থাকা হটস্পটের পাশের <b>(i)</b> আইকনে ট্যাপ করুন।<br/>
+      ২. <b>Private Wi-Fi Address</b> অপশনটি <b>Off</b> করুন।<br/>
+      ৩. <b>Wi-Fi Address</b>-এর পাশে থাকা কোডটি কপি করুন।
+    </div>
+    <div style="margin-top:16px; display:flex; justify-content:flex-end;">
+      <button type="button" class="btn btn-primary btn-sm" onclick="closeMacHelpModal()">বুঝেছি</button>
+    </div>
+  </div>
+</div>
   <div id="toast" class="toast"></div>
 
   <script>
@@ -830,7 +872,12 @@
       const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" }));
       a.download = `aralink-vouchers-${new Date().toISOString().slice(0,10)}.csv`; a.click();
     }
-
+function openMacHelpModal() {
+  document.getElementById("macHelpModal").classList.remove("hidden");
+}
+function closeMacHelpModal() {
+  document.getElementById("macHelpModal").classList.add("hidden");
+}
     loadPublicPlans();
   </script>
   <script>
