@@ -3,147 +3,335 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ওয়াইফাই হটস্পট ম্যানেজার</title>
+  <meta name="theme-color" content="#0f766e" />
+  <title>আরাফাত ওয়াইফাই</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
-      --bg: #f3f6fa;
+      --bg: #eef4fb;
       --surface: #ffffff;
-      --surface-soft: #f8fafc;
+      --surface-soft: #f6f9fd;
       --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --primary: #0d9488;
-      --primary-dark: #0f766e;
-      --primary-soft: #ccfbf1;
-      --danger: #dc2626;
-      --danger-soft: #fee2e2;
-      --warning: #d97706;
-      --warning-soft: #fef3c7;
-      --info: #2563eb;
-      --info-soft: #dbeafe;
-      --success: #059669;
-      --success-soft: #d1fae5;
-      --radius: 16px;
-      --shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.10);
+      --muted: #5b6b82;
+      --border: #dbe5f0;
+
+      --teal: #0d9488;
+      --teal-dark: #0f766e;
+      --blue: #2563eb;
+      --indigo: #4f46e5;
+      --violet: #7c3aed;
+      --amber: #f59e0b;
+      --rose: #e11d48;
+      --emerald: #059669;
+
+      --radius: 18px;
+      --shadow: 0 14px 34px -14px rgba(15, 23, 42, 0.14);
     }
+
     * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: "Hind Siliguri", system-ui, -apple-system, sans-serif;
-      background:
-        radial-gradient(circle at top right, rgba(13, 148, 136, 0.08), transparent 42%),
-        radial-gradient(circle at top left, rgba(37, 99, 235, 0.06), transparent 38%),
-        var(--bg);
       color: var(--text);
       min-height: 100vh;
+      background:
+        radial-gradient(circle at 10% 8%, rgba(37, 99, 235, 0.14), transparent 36%),
+        radial-gradient(circle at 90% 12%, rgba(124, 58, 237, 0.13), transparent 38%),
+        radial-gradient(circle at 50% 95%, rgba(13, 148, 136, 0.12), transparent 42%),
+        var(--bg);
     }
-    .app-shell { max-width: 1240px; margin: 0 auto; padding: 20px 16px 48px; }
+
+    .app-shell {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 18px 14px 64px;
+    }
+
+    /* Colorful ISP Topbar */
     .topbar {
-      position: sticky; top: 12px; z-index: 20;
-      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
-      padding: 14px 18px; border-radius: 20px;
-      background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(12px);
-      border: 1px solid var(--border); box-shadow: var(--shadow); margin-bottom: 22px;
+      position: sticky;
+      top: 10px;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 14px 18px;
+      border-radius: 22px;
+      background: linear-gradient(120deg, #0f172a 0%, #1e3a8a 48%, #0f766e 100%);
+      color: #fff;
+      box-shadow: 0 18px 36px -14px rgba(15, 23, 42, 0.45);
+      margin-bottom: 20px;
     }
+
     .brand { display: flex; align-items: center; gap: 12px; }
     .brand-logo {
-      width: 44px; height: 44px; border-radius: 14px;
-      background: linear-gradient(135deg, var(--primary), #0284c7);
-      display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 20px;
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #38bdf8, #34d399, #a78bfa);
+      display: grid;
+      place-items: center;
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 21px;
+      box-shadow: 0 10px 20px -8px rgba(56, 189, 248, 0.7);
     }
-    .brand-title { font-size: 19px; font-weight: 700; line-height: 1.15; }
-    .brand-sub { font-size: 12.5px; color: var(--muted); }
+    .brand-title { font-size: 20px; font-weight: 700; line-height: 1.15; }
+    .brand-sub { font-size: 12.5px; color: rgba(255, 255, 255, 0.82); }
+
     .nav-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      border: 1px solid transparent; border-radius: 12px; padding: 9px 15px;
-      font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      padding: 9px 15px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.14s ease, filter 0.15s ease, box-shadow 0.15s ease;
     }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-dark); }
+    .btn:hover { filter: brightness(0.98); }
+    .btn:active { transform: scale(0.97); }
+
+    .btn-nav {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+    .btn-nav.active {
+      background: #ffffff;
+      color: #0f172a;
+      border-color: #ffffff;
+      box-shadow: 0 8px 18px -6px rgba(255, 255, 255, 0.6);
+    }
+    .btn-logout {
+      background: linear-gradient(135deg, #f43f5e, #e11d48);
+      color: #fff;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0d9488, #2563eb);
+      color: #fff;
+      box-shadow: 0 10px 20px -8px rgba(37, 99, 235, 0.55);
+    }
     .btn-soft { background: var(--surface-soft); color: var(--text); border-color: var(--border); }
-    .btn-soft:hover { background: #eef2f6; }
-    .btn-active-tab { background: var(--primary-soft); color: var(--primary-dark); border-color: #99f6e4; }
-    .btn-warn { background: var(--warning-soft); color: #92400e; border-color: #fde68a; }
-    .btn-danger { background: var(--danger-soft); color: #991b1b; border-color: #fecaca; }
+    .btn-warn { background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff; }
+    .btn-danger { background: #ffe4e6; color: #be123c; border-color: #fecdd3; }
     .btn-sm { padding: 6px 10px; font-size: 12.5px; border-radius: 9px; }
 
     .card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); margin-bottom: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
     }
-    .card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
-    .card-title { margin: 0; font-size: 18px; font-weight: 700; }
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .card-title { margin: 0; font-size: 18.5px; font-weight: 700; }
     .card-desc { margin: 2px 0 0; font-size: 13.5px; color: var(--muted); }
 
-    .grid-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 14px; }
+    .grid-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 14px;
+    }
     .field label { display: block; font-size: 13px; font-weight: 600; color: #334155; margin-bottom: 5px; }
     .field input, .field select, .input-control {
-      width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border);
-      background: var(--surface-soft); font-family: inherit; font-size: 14.5px; color: var(--text); outline: none;
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      font-family: inherit;
+      font-size: 14.5px;
+      color: var(--text);
+      outline: none;
     }
-    .field input:focus, .field select:focus, .input-control:focus { border-color: var(--primary); background: #fff; }
+    .field input:focus, .field select:focus, .input-control:focus {
+      border-color: var(--blue);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
 
-    .hero-check { max-width: 720px; margin: 14px auto 0; text-align: center; }
+    /* Customer Hero */
+    .hero-check {
+      max-width: 760px;
+      margin: 8px auto;
+      text-align: center;
+      padding: 18px 12px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.06), rgba(124, 58, 237, 0.07), rgba(13, 148, 136, 0.07));
+    }
     .hero-badge {
-      display: inline-flex; padding: 5px 12px; border-radius: 999px;
-      background: var(--primary-soft); color: var(--primary-dark); font-size: 13px; font-weight: 600; margin-bottom: 10px;
+      display: inline-flex;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 10px;
     }
-    .hero-title { margin: 0 0 6px; font-size: 28px; font-weight: 700; }
-    .hero-sub { margin: 0 auto 20px; color: var(--muted); font-size: 15px; max-width: 540px; }
+    .hero-title { margin: 0 0 6px; font-size: 29px; font-weight: 700; }
+    .hero-sub { margin: 0 auto 20px; color: var(--muted); font-size: 15px; max-width: 560px; }
     .search-box {
-      display: flex; gap: 10px; background: var(--surface-soft); border: 1px solid var(--border);
-      padding: 8px; border-radius: 16px; max-width: 560px; margin: 0 auto;
+      display: flex;
+      gap: 10px;
+      background: #fff;
+      border: 2px solid #cbd5e1;
+      padding: 8px;
+      border-radius: 16px;
+      max-width: 560px;
+      margin: 0 auto;
     }
-    .search-box input { flex: 1; border: none; background: transparent; padding: 8px 12px; font-size: 16px; font-family: inherit; outline: none; text-transform: uppercase; }
-    .status-card { margin-top: 22px; border: 1px solid var(--border); border-radius: 16px; padding: 20px; background: var(--surface-soft); text-align: left; }
-    .status-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-top: 14px; }
-    .metric-box { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+    .search-box input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 8px 12px;
+      font-size: 16px;
+      font-family: inherit;
+      outline: none;
+      text-transform: uppercase;
+    }
+    .status-card {
+      margin-top: 20px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      background: #fff;
+      text-align: left;
+    }
+    .status-metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .metric-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
     .metric-label { font-size: 12.5px; color: var(--muted); }
     .metric-val { font-size: 19px; font-weight: 700; margin-top: 2px; }
 
-    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 18px; }
-    .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); position: relative; overflow: hidden; }
-    .kpi::after { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--primary); }
-    .kpi.due::after { background: var(--danger); }
-    .kpi.warn::after { background: var(--warning); }
-    .kpi.info::after { background: var(--info); }
-    .kpi-title { font-size: 13px; color: var(--muted); font-weight: 600; }
-    .kpi-value { font-size: 26px; font-weight: 700; margin-top: 6px; }
+    /* Colorful KPIs */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .kpi {
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      color: #fff;
+      box-shadow: 0 14px 28px -12px rgba(15, 23, 42, 0.25);
+    }
+    .kpi.income { background: linear-gradient(135deg, #059669, #0d9488); }
+    .kpi.due { background: linear-gradient(135deg, #e11d48, #db2777); }
+    .kpi.active { background: linear-gradient(135deg, #2563eb, #4f46e5); }
+    .kpi.warn { background: linear-gradient(135deg, #f59e0b, #ea580c); }
+    .kpi-title { font-size: 13.5px; opacity: 0.92; font-weight: 600; }
+    .kpi-value { font-size: 28px; font-weight: 700; margin-top: 6px; }
 
+    /* Table */
     .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
     .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; }
     table { width: 100%; border-collapse: collapse; min-width: 960px; font-size: 14px; }
-    th { background: var(--surface-soft); color: #475569; font-weight: 700; padding: 12px 10px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    th {
+      background: linear-gradient(180deg, #f8fafc, #eef2f7);
+      color: #334155;
+      font-weight: 700;
+      padding: 12px 10px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
     td { padding: 11px 10px; border-bottom: 1px solid var(--border); vertical-align: middle; }
-    tbody tr:hover { background: #f8fafc; }
+    tbody tr:hover { background: #f3f8ff; }
 
     .badge { display: inline-flex; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; }
-    .badge.active { background: var(--success-soft); color: #065f46; }
-    .badge.unused { background: var(--info-soft); color: #1e40af; }
-    .badge.expired { background: var(--danger-soft); color: #991b1b; }
-    .badge.suspended { background: var(--warning-soft); color: #92400e; }
+    .badge.active { background: #d1fae5; color: #065f46; }
+    .badge.unused { background: #dbeafe; color: #1e40af; }
+    .badge.expired { background: #ffe4e6; color: #9f1239; }
+    .badge.suspended { background: #fef3c7; color: #92400e; }
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; }
     .actions { display: flex; gap: 5px; flex-wrap: wrap; }
 
-    .print-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
-    .ticket { border: 1.5px dashed #94a3b8; border-radius: 14px; padding: 14px; text-align: center; background: #fff; }
-    .ticket-code { font-size: 21px; font-weight: 700; color: var(--primary-dark); margin: 6px 0; }
-
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(4px); display: grid; place-items: center; z-index: 50; padding: 16px; }
-    .modal-card { width: 100%; max-width: 440px; background: #fff; border-radius: 18px; padding: 22px; border: 1px solid var(--border); }
-
-    .toast {
-      position: fixed; bottom: 20px; right: 20px; z-index: 70; background: #0f172a; color: #fff;
-      padding: 12px 16px; border-radius: 12px; font-size: 14px; font-weight: 500;
-      opacity: 0; transform: translateY(10px); transition: opacity 0.2s ease, transform 0.2s ease; pointer-events: none;
+    .print-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 12px; }
+    .ticket {
+      border: 2px dashed #6366f1;
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+      background: linear-gradient(180deg, #ffffff 0%, #f5f7ff 100%);
     }
-    .toast.show { opacity: 1; transform: translateY(0); }
+    .ticket-code { font-size: 21px; font-weight: 700; color: #1e3a8a; margin: 6px 0; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+      display: grid; place-items: center;
+      z-index: 60; padding: 16px;
+    }
+    .modal-card {
+      width: 100%; max-width: 440px;
+      background: #fff; border-radius: 20px; padding: 22px;
+      border: 1px solid var(--border);
+      box-shadow: 0 26px 60px -15px rgba(15, 23, 42, 0.45);
+    }
+
+    /* Centered Toast */
+    .toast {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      z-index: 95;
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      color: #fff;
+      padding: 15px 24px;
+      border-radius: 16px;
+      font-size: 15px;
+      font-weight: 600;
+      text-align: center;
+      max-width: min(90vw, 440px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 24px 55px -12px rgba(15, 23, 42, 0.65);
+      opacity: 0;
+      transform: translate(-50%, -42%) scale(0.94);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      pointer-events: none;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
     .hidden { display: none !important; }
 
     @media print {
@@ -158,16 +346,16 @@
   <div class="app-shell">
     <header class="topbar no-print">
       <div class="brand">
-        <div class="brand-logo">W</div>
+        <div class="brand-logo">স্ব</div>
         <div>
-          <div class="brand-title">ওয়াইফাই হটস্পট ম্যানেজার</div>
-          <div class="brand-sub">ভাউচার, মেয়াদ, MAC ও বকেয়া হিসাব</div>
+          <div class="brand-title">স্বপ্ন লিংক Wi-Fi হটস্পট</div>
+          <div class="brand-sub">ভাউচার, মেয়াদ, MAC ও বকেয়া ম্যানেজমেন্ট</div>
         </div>
       </div>
       <nav class="nav-group">
-        <button id="tabCustomerBtn" class="btn btn-soft btn-active-tab" onclick="switchTab('customer')">কাস্টমার প্যানেল</button>
-        <button id="tabAdminBtn" class="btn btn-soft" onclick="switchTab('admin')">অ্যাডমিন প্যানেল</button>
-        <button id="logoutBtn" class="btn btn-danger hidden" onclick="logout()">লগআউট</button>
+        <button id="tabCustomerBtn" class="btn btn-nav active" onclick="switchTab('customer')">কাস্টমার প্যানেল</button>
+        <button id="tabAdminBtn" class="btn btn-nav" onclick="switchTab('admin')">অ্যাডমিন প্যানেল</button>
+        <button id="logoutBtn" class="btn btn-logout hidden" onclick="logout()">লগআউট</button>
       </nav>
     </header>
 
@@ -197,16 +385,16 @@
       </div>
       <div style="margin-top:16px; display:flex; gap:10px; align-items:center;">
         <button class="btn btn-primary" onclick="login()">প্রবেশ করুন</button>
-        <span id="loginError" style="color:var(--danger); font-size:13.5px;"></span>
+        <span id="loginError" style="color:#be123c; font-size:13.5px;"></span>
       </div>
     </section>
 
     <section id="adminDashboard" class="hidden">
       <div class="kpi-grid no-print">
-        <div class="kpi"><div class="kpi-title">মোট আদায়</div><div class="kpi-value" id="statIncome">৳0</div></div>
-        <div class="kpi due"><div class="kpi-title">মোট বকেয়া</div><div class="kpi-value" id="statDue" style="color:var(--danger);">৳0</div></div>
-        <div class="kpi info"><div class="kpi-title">সক্রিয় সংযোগ</div><div class="kpi-value" id="statActive">0</div></div>
-        <div class="kpi warn"><div class="kpi-title">২৪ ঘণ্টায় মেয়াদ শেষ</div><div class="kpi-value" id="statExpiring" style="color:var(--warning);">0</div></div>
+        <div class="kpi income"><div class="kpi-title">মোট আদায়</div><div class="kpi-value" id="statIncome">৳0</div></div>
+        <div class="kpi due"><div class="kpi-title">মোট বকেয়া</div><div class="kpi-value" id="statDue">৳0</div></div>
+        <div class="kpi active"><div class="kpi-title">সক্রিয় সংযোগ</div><div class="kpi-value" id="statActive">0</div></div>
+        <div class="kpi warn"><div class="kpi-title">২৪ ঘণ্টায় মেয়াদ শেষ</div><div class="kpi-value" id="statExpiring">0</div></div>
       </div>
 
       <div class="card no-print">
@@ -227,7 +415,7 @@
           <div class="field"><label>সংখ্যা (বাল্ক)</label><input id="vQty" type="number" value="1" min="1" max="50" /></div>
         </div>
         <div style="margin-top:16px;">
-          <button class="btn btn-primary" onclick="createVouchers()">ভাউচার তৈরি করুন</button>
+          <button id="createBtn" class="btn btn-primary" onclick="createVouchers()">ভাউচার তৈরি করুন</button>
         </div>
       </div>
 
@@ -341,19 +529,19 @@
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+      window.__toastTimer = setTimeout(() => el.classList.remove("show"), 3200);
     }
     function normalizeMac(input) {
       if (!input) return null;
-      const cleaned = String(input).trim().toUpperCase().replace(/-/g, ":");
+      const cleaned = String(input).trim().toUpperCase().replace(/[\s-]/g, ":");
       if (!cleaned) return null;
       return /^([0-9A-F]{2}:){5}[0-9A-F]{2}$/.test(cleaned) ? cleaned : "__INVALID__";
     }
     async function switchTab(tab) {
       const isCustomer = tab === "customer";
       document.getElementById("customerSection").classList.toggle("hidden", !isCustomer);
-      document.getElementById("tabCustomerBtn").classList.toggle("btn-active-tab", isCustomer);
-      document.getElementById("tabAdminBtn").classList.toggle("btn-active-tab", !isCustomer);
+      document.getElementById("tabCustomerBtn").classList.toggle("active", isCustomer);
+      document.getElementById("tabAdminBtn").classList.toggle("active", !isCustomer);
       if (isCustomer) {
         document.getElementById("loginSection").classList.add("hidden");
         document.getElementById("adminDashboard").classList.add("hidden");
@@ -373,7 +561,7 @@
       const errEl = document.getElementById("loginError");
       errEl.textContent = "";
       const { error } = await sb.auth.signInWithPassword({ email, password });
-      if (error) errEl.textContent = "লগইন ব্যর্থ হয়েছে। ইমেইল বা পাসওয়ার্ড যাচাই করুন।";
+      if (error) errEl.textContent = `লগইন ব্যর্থ: ${error.message}`;
       else { showToast("সফলভাবে লগইন হয়েছে"); await checkAuth(); }
     }
     async function logout() { await sb.auth.signOut(); showToast("লগআউট হয়েছে"); await switchTab("customer"); }
@@ -385,7 +573,7 @@
       box.innerHTML = `<div class="status-card" style="color:var(--muted);">তথ্য খোঁজা হচ্ছে...</div>`;
       const { data, error } = await sb.rpc("check_voucher_status", { p_code: code });
       if (error || !data || !data.length) {
-        box.innerHTML = `<div class="status-card" style="color:var(--danger); font-weight:600;">এই কোডের কোনো ভাউচার পাওয়া যায়নি।</div>`;
+        box.innerHTML = `<div class="status-card" style="color:#be123c; font-weight:600;">এই কোডের কোনো ভাউচার পাওয়া যায়নি।</div>`;
         return;
       }
       const v = data[0];
@@ -403,7 +591,7 @@
             <div class="metric-box"><div class="metric-label">প্ল্যান</div><div class="metric-val">${escapeHtml(v.plan_name)}</div></div>
             <div class="metric-box"><div class="metric-label">বাকি সময়</div><div class="metric-val">${Number(v.remaining_hours || 0).toFixed(1)} ঘণ্টা</div></div>
             <div class="metric-box"><div class="metric-label">মোট মূল্য</div><div class="metric-val">৳${Number(v.total_price || 0)}</div></div>
-            <div class="metric-box"><div class="metric-label">বকেয়া</div><div class="metric-val" style="color:${Number(v.due_amount) > 0 ? "var(--danger)" : "var(--success)"};">৳${Number(v.due_amount || 0)}</div></div>
+            <div class="metric-box"><div class="metric-label">বকেয়া</div><div class="metric-val" style="color:${Number(v.due_amount) > 0 ? "#be123c" : "#059669"};">৳${Number(v.due_amount || 0)}</div></div>
           </div>
         </div>`;
     }
@@ -411,26 +599,37 @@
     function genCode() { return "WF-" + Math.random().toString(36).substring(2, 7).toUpperCase(); }
 
     async function createVouchers() {
+      const btn = document.getElementById("createBtn");
       const name = document.getElementById("vName").value.trim() || "অতিথি";
       const phone = document.getElementById("vPhone").value.trim() || null;
       const mac = normalizeMac(document.getElementById("vMac").value);
-      if (mac === "__INVALID__") return showToast("MAC ঠিকানা সঠিক নয়");
+      if (mac === "__INVALID__") return showToast("MAC ঠিকানা সঠিক নয় (উদা: AA:BB:CC:DD:EE:FF)");
       const plan = document.getElementById("vPlan").value.trim() || "দৈনিক";
       const hours = Math.max(parseInt(document.getElementById("vHours").value, 10) || 24, 1);
       const price = Math.max(parseFloat(document.getElementById("vPrice").value) || 0, 0);
       const qty = Math.min(Math.max(parseInt(document.getElementById("vQty").value, 10) || 1, 1), 50);
 
       const rows = Array.from({ length: qty }, (_, i) => ({
-        voucher_code: genCode(), customer_name: qty > 1 ? `${name} #${i + 1}` : name,
-        phone, mac_address: qty === 1 ? mac : null, plan_name: plan, duration_hours: hours, price, status: "unused"
+        voucher_code: genCode(),
+        customer_name: qty > 1 ? `${name} #${i + 1}` : name,
+        phone,
+        mac_address: qty === 1 ? mac : null,
+        plan_name: plan,
+        duration_hours: hours,
+        price,
+        status: "unused"
       }));
 
+      btn.disabled = true;
       const { data, error } = await sb.from("hotspot_vouchers").insert(rows).select();
-      if (error) return showToast("ভাউচার তৈরি করা যায়নি");
+      btn.disabled = false;
+
+      if (error) return showToast(`ভাউচার তৈরি করা যায়নি: ${error.message}`);
+
       document.getElementById("vMac").value = "";
       document.getElementById("printGrid").innerHTML = data.map(v => `
         <div class="ticket">
-          <div style="font-size:12px; color:var(--muted);">ওয়াইফাই ভাউচার</div>
+          <div style="font-size:12px; color:var(--muted);">স্বপ্ন লিংক ভাউচার</div>
           <div class="ticket-code">${escapeHtml(v.voucher_code)}</div>
           <div style="font-size:13.5px;">${escapeHtml(v.plan_name)} • ${v.duration_hours} ঘ. • ৳${v.price}</div>
           ${v.mac_address ? `<div class="mono" style="margin-top:6px; color:var(--muted);">MAC: ${escapeHtml(v.mac_address)}</div>` : ""}
@@ -441,7 +640,7 @@
 
     async function loadLedger() {
       const { data, error } = await sb.from("hotspot_ledger_summary").select("*").order("voucher_code", { ascending: true });
-      if (error) return showToast("তালিকা লোড করা যায়নি");
+      if (error) return showToast(`তালিকা লোড হয়নি: ${error.message}`);
       ledgerData = data || [];
       updateStats();
       renderTable();
@@ -484,7 +683,7 @@
             <td>${Number(r.remaining_hours || 0).toFixed(1)} ঘ.</td>
             <td>৳${Number(r.total_price || 0)}</td>
             <td>৳${Number(r.total_paid || 0)}</td>
-            <td style="font-weight:700; color:${due > 0 ? "var(--danger)" : "inherit"};">৳${due}</td>
+            <td style="font-weight:700; color:${due > 0 ? "#be123c" : "inherit"};">৳${due}</td>
             <td>
               <div class="actions">
                 ${st === "unused" ? `<button class="btn btn-primary btn-sm" onclick="activateVoucher('${r.id}')">চালু</button>` : ""}
@@ -500,7 +699,7 @@
 
     async function activateVoucher(id) {
       const { error } = await sb.from("hotspot_vouchers").update({ activated_at: new Date().toISOString(), status: "active" }).eq("id", id);
-      if (error) showToast("চালু করা যায়নি"); else { showToast("ভাউচার সক্রিয় হয়েছে"); await loadLedger(); }
+      if (error) showToast(`চালু হয়নি: ${error.message}`); else { showToast("ভাউচার সক্রিয় হয়েছে"); await loadLedger(); }
     }
     function openPaymentModal(id, code, due) { activePayVoucherId = id; document.getElementById("payModalSub").textContent = `ভাউচার ${code} • বকেয়া ৳${due}`; document.getElementById("payAmount").value = due; document.getElementById("payNote").value = ""; document.getElementById("paymentModal").classList.remove("hidden"); }
     function closePaymentModal() { activePayVoucherId = null; document.getElementById("paymentModal").classList.add("hidden"); }
@@ -510,7 +709,7 @@
       const note = document.getElementById("payNote").value.trim() || null;
       if (!activePayVoucherId || isNaN(amt) || amt <= 0) return showToast("সঠিক পরিমাণ লিখুন");
       const { error } = await sb.from("hotspot_payments").insert({ voucher_id: activePayVoucherId, amount_paid: amt, payment_method: method, note });
-      if (error) showToast("পেমেন্ট সেভ করা যায়নি"); else { closePaymentModal(); showToast("পেমেন্ট যুক্ত হয়েছে"); await loadLedger(); }
+      if (error) showToast(`পেমেন্ট সেভ হয়নি: ${error.message}`); else { closePaymentModal(); showToast("পেমেন্ট যুক্ত হয়েছে"); await loadLedger(); }
     }
     function openMacModal(id, code, currentMac) { activeMacVoucherId = id; document.getElementById("macModalSub").textContent = `ভাউচার ${code} • খালি রাখলে MAC মুছে যাবে`; document.getElementById("macInput").value = currentMac; document.getElementById("macModal").classList.remove("hidden"); }
     function closeMacModal() { activeMacVoucherId = null; document.getElementById("macModal").classList.add("hidden"); }
@@ -518,16 +717,16 @@
       const normalized = normalizeMac(document.getElementById("macInput").value);
       if (normalized === "__INVALID__") return showToast("সঠিক MAC ফরম্যাট দিন");
       const { error } = await sb.from("hotspot_vouchers").update({ mac_address: normalized }).eq("id", activeMacVoucherId);
-      if (error) showToast("MAC আপডেট করা যায়নি"); else { closeMacModal(); showToast("MAC আপডেট হয়েছে"); await loadLedger(); }
+      if (error) showToast(`MAC আপডেট হয়নি: ${error.message}`); else { closeMacModal(); showToast("MAC আপডেট হয়েছে"); await loadLedger(); }
     }
     async function toggleSuspend(id, suspend) {
       const { error } = await sb.from("hotspot_vouchers").update({ status: suspend ? "suspended" : "active" }).eq("id", id);
-      if (error) showToast("অবস্থা পরিবর্তন করা যায়নি"); else { showToast(suspend ? "স্থগিত করা হয়েছে" : "পুনরায় চালু হয়েছে"); await loadLedger(); }
+      if (error) showToast(`অবস্থা পরিবর্তন হয়নি: ${error.message}`); else { showToast(suspend ? "স্থগিত করা হয়েছে" : "পুনরায় চালু হয়েছে"); await loadLedger(); }
     }
     async function deleteVoucher(id, code) {
       if (!confirm(`"${code}" ভাউচারটি ডিলিট করবেন?`)) return;
       const { error } = await sb.from("hotspot_vouchers").delete().eq("id", id);
-      if (error) showToast("ডিলিট করা যায়নি"); else { showToast("ডিলিট হয়েছে"); await loadLedger(); }
+      if (error) showToast(`ডিলিট হয়নি: ${error.message}`); else { showToast("ডিলিট হয়েছে"); await loadLedger(); }
     }
     async function copyText(text) { try { await navigator.clipboard.writeText(text); showToast("কপি হয়েছে"); } catch { showToast("কপি করা যায়নি"); } }
     async function copyBlockedMacs() {
@@ -543,7 +742,7 @@
       const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = `hotspot-ledger-${new Date().toISOString().slice(0,10)}.csv`;
+      a.download = `Arafat-Wifi-${new Date().toISOString().slice(0,10)}.csv`;
       a.click();
       showToast("CSV ডাউনলোড হয়েছে");
     }
