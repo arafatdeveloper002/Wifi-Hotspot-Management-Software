@@ -3,362 +3,216 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0f766e" />
-  <title>আরাফাত ওয়াইফাই হটস্পট ম্যানেজার</title>
+  <meta name="theme-color" content="#0b2c6b" />
+  <title>ARALINK WIFI</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
-      --bg: #eef4fb;
+      --bg: #f1f7f4;
       --surface: #ffffff;
-      --surface-soft: #f6f9fd;
-      --text: #0f172a;
-      --muted: #5b6b82;
-      --border: #dbe5f0;
+      --surface-soft: #f5faf7;
+      --text: #0b1b33;
+      --muted: #52647a;
+      --border: #d5e5dc;
 
-      --teal: #0d9488;
-      --teal-dark: #0f766e;
-      --blue: #2563eb;
-      --indigo: #4f46e5;
-      --violet: #7c3aed;
+      --navy: #0b2c6b;
+      --blue: #0284c7;
+      --green: #16a34a;
+      --lime: #65a30d;
+      --green-dark: #15803d;
       --amber: #f59e0b;
       --rose: #e11d48;
-      --emerald: #059669;
 
       --radius: 18px;
-      --shadow: 0 14px 34px -14px rgba(15, 23, 42, 0.14);
+      --shadow: 0 14px 34px -14px rgba(11, 44, 107, 0.16);
     }
 
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: "Hind Siliguri", system-ui, -apple-system, sans-serif;
+      font-family: "Hind Siliguri", "Plus Jakarta Sans", system-ui, sans-serif;
       color: var(--text);
       min-height: 100vh;
       background:
-        radial-gradient(circle at 10% 8%, rgba(37, 99, 235, 0.14), transparent 36%),
-        radial-gradient(circle at 90% 12%, rgba(124, 58, 237, 0.13), transparent 38%),
-        radial-gradient(circle at 50% 95%, rgba(13, 148, 136, 0.12), transparent 42%),
+        radial-gradient(circle at 8% 6%, rgba(2, 132, 199, 0.14), transparent 36%),
+        radial-gradient(circle at 92% 10%, rgba(22, 163, 74, 0.15), transparent 38%),
+        radial-gradient(circle at 50% 98%, rgba(101, 163, 13, 0.11), transparent 42%),
         var(--bg);
     }
 
-    .app-shell {
-      max-width: 1260px;
-      margin: 0 auto;
-      padding: 18px 14px 64px;
-    }
+    .app-shell { max-width: 1280px; margin: 0 auto; padding: 18px 14px 64px; }
 
-    /* Colorful ISP Topbar */
+    /* Branded Topbar */
     .topbar {
-      position: sticky;
-      top: 10px;
-      z-index: 30;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-      padding: 14px 18px;
-      border-radius: 22px;
-      background: linear-gradient(120deg, #0f172a 0%, #1e3a8a 48%, #0f766e 100%);
+      position: sticky; top: 10px; z-index: 30;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+      padding: 14px 18px; border-radius: 22px;
+      background: linear-gradient(120deg, var(--navy) 0%, #0f4c81 52%, var(--green-dark) 100%);
       color: #fff;
-      box-shadow: 0 18px 36px -14px rgba(15, 23, 42, 0.45);
+      box-shadow: 0 18px 36px -14px rgba(11, 44, 107, 0.45);
       margin-bottom: 20px;
     }
-
     .brand { display: flex; align-items: center; gap: 12px; }
     .brand-logo {
-      width: 48px;
-      height: 48px;
-      border-radius: 15px;
-      background: linear-gradient(135deg, #38bdf8, #34d399, #a78bfa);
-      display: grid;
-      place-items: center;
-      color: #0f172a;
-      font-weight: 800;
-      font-size: 21px;
-      overflow: hidden;
-      box-shadow: 0 10px 20px -8px rgba(56, 189, 248, 0.7);
+      width: 54px; height: 54px; border-radius: 16px;
+      background: #ffffff;
+      display: grid; place-items: center;
+      color: var(--navy); font-weight: 800; font-size: 22px;
+      overflow: hidden; border: 2px solid rgba(134, 239, 172, 0.85);
+      box-shadow: 0 8px 18px -6px rgba(0, 0, 0, 0.28);
       flex-shrink: 0;
     }
-    .brand-logo img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .brand-title { font-size: 20px; font-weight: 700; line-height: 1.15; }
-    .brand-sub { font-size: 12.5px; color: rgba(255, 255, 255, 0.82); }
+    .brand-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .brand-title { font-family: "Plus Jakarta Sans", sans-serif; font-size: 21px; font-weight: 800; letter-spacing: 0.4px; line-height: 1.1; }
+    .brand-sub { font-size: 12px; color: rgba(255, 255, 255, 0.88); }
 
     .nav-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      border: 1px solid transparent;
-      border-radius: 12px;
-      padding: 9px 15px;
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform 0.14s ease, filter 0.15s ease, box-shadow 0.15s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      border: 1px solid transparent; border-radius: 12px; padding: 9px 15px;
+      font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+      transition: transform 0.14s ease, filter 0.15s ease;
     }
     .btn:hover { filter: brightness(0.98); }
     .btn:active { transform: scale(0.97); }
-
-    .btn-nav {
-      background: rgba(255, 255, 255, 0.14);
-      color: #fff;
-      border-color: rgba(255, 255, 255, 0.22);
-    }
-    .btn-nav.active {
-      background: #ffffff;
-      color: #0f172a;
-      border-color: #ffffff;
-      box-shadow: 0 8px 18px -6px rgba(255, 255, 255, 0.6);
-    }
-    .btn-logout {
-      background: linear-gradient(135deg, #f43f5e, #e11d48);
-      color: #fff;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, #0d9488, #2563eb);
-      color: #fff;
-      box-shadow: 0 10px 20px -8px rgba(37, 99, 235, 0.55);
-    }
+    .btn-nav { background: rgba(255, 255, 255, 0.14); color: #fff; border-color: rgba(255, 255, 255, 0.25); }
+    .btn-nav.active { background: #fff; color: var(--navy); border-color: #fff; }
+    .btn-logout { background: linear-gradient(135deg, #f43f5e, #e11d48); color: #fff; }
+    .btn-primary { background: linear-gradient(135deg, var(--navy), var(--green)); color: #fff; box-shadow: 0 10px 20px -8px rgba(22, 163, 74, 0.5); }
+    .btn-approve { background: linear-gradient(135deg, #16a34a, #65a30d); color: #fff; }
     .btn-soft { background: var(--surface-soft); color: var(--text); border-color: var(--border); }
     .btn-warn { background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff; }
-    .btn-blocklist {
-      background: linear-gradient(135deg, #e11d48, #be123c);
-      color: #fff;
-      box-shadow: 0 10px 20px -8px rgba(225, 29, 72, 0.5);
-    }
+    .btn-blocklist { background: linear-gradient(135deg, #e11d48, #be123c); color: #fff; }
     .btn-danger { background: #ffe4e6; color: #be123c; border-color: #fecdd3; }
     .btn-sm { padding: 6px 10px; font-size: 12.5px; border-radius: 9px; }
 
     .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: var(--shadow);
-      margin-bottom: 18px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); margin-bottom: 18px;
     }
     .card-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-      padding-bottom: 12px;
-      border-bottom: 1px dashed var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px dashed var(--border);
     }
-    .card-title { margin: 0; font-size: 18.5px; font-weight: 700; }
+    .card-title { margin: 0; font-size: 18.5px; font-weight: 700; color: var(--navy); }
     .card-desc { margin: 2px 0 0; font-size: 13.5px; color: var(--muted); }
 
-    .grid-form {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
-      gap: 14px;
-    }
-    .field label { display: block; font-size: 13px; font-weight: 600; color: #334155; margin-bottom: 5px; }
+    .grid-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 14px; }
+    .field label { display: block; font-size: 13px; font-weight: 600; color: #1e3a5f; margin-bottom: 5px; }
     .field input, .field select, .input-control {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--surface-soft);
-      font-family: inherit;
-      font-size: 14.5px;
-      color: var(--text);
-      outline: none;
+      width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--surface-soft); font-family: inherit; font-size: 14.5px; color: var(--text); outline: none;
     }
     .field input:focus, .field select:focus, .input-control:focus {
-      border-color: var(--blue);
-      background: #fff;
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+      border-color: var(--green); background: #fff; box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.14);
     }
 
-    /* Customer Hero */
-    .hero-check {
-      max-width: 760px;
-      margin: 8px auto;
-      text-align: center;
-      padding: 18px 12px;
-      border-radius: 20px;
-      background: linear-gradient(135deg, rgba(37, 99, 235, 0.06), rgba(124, 58, 237, 0.07), rgba(13, 148, 136, 0.07));
-    }
+    /* Customer Portal Layout */
+    .customer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; }
     .hero-badge {
-      display: inline-flex;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: linear-gradient(135deg, #2563eb, #7c3aed);
-      color: #fff;
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 10px;
+      display: inline-flex; padding: 5px 13px; border-radius: 999px;
+      background: linear-gradient(135deg, var(--navy), var(--green));
+      color: #fff; font-size: 12.5px; font-weight: 700; margin-bottom: 8px;
     }
-    .hero-title { margin: 0 0 6px; font-size: 29px; font-weight: 700; }
-    .hero-sub { margin: 0 auto 20px; color: var(--muted); font-size: 15px; max-width: 560px; }
     .search-box {
-      display: flex;
-      gap: 10px;
-      background: #fff;
-      border: 2px solid #cbd5e1;
-      padding: 8px;
-      border-radius: 16px;
-      max-width: 560px;
-      margin: 0 auto;
+      display: flex; gap: 8px; background: var(--surface-soft);
+      border: 2px solid var(--border); padding: 6px; border-radius: 15px;
     }
     .search-box input {
-      flex: 1;
-      border: none;
-      background: transparent;
-      padding: 8px 12px;
-      font-size: 16px;
-      font-family: inherit;
-      outline: none;
-      text-transform: uppercase;
+      flex: 1; border: none; background: transparent; padding: 8px 10px;
+      font-size: 15.5px; font-family: inherit; outline: none; text-transform: uppercase;
     }
     .status-card {
-      margin-top: 20px;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-      background: #fff;
-      text-align: left;
+      margin-top: 16px; border: 1px solid var(--border); border-radius: 15px;
+      padding: 16px; background: var(--surface-soft);
     }
-    .status-metrics {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-      gap: 12px;
-      margin-top: 14px;
-    }
-    .metric-box {
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-    }
-    .metric-label { font-size: 12.5px; color: var(--muted); }
-    .metric-val { font-size: 19px; font-weight: 700; margin-top: 2px; }
+    .status-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-top: 12px; }
+    .metric-box { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 10px; }
+    .metric-label { font-size: 12px; color: var(--muted); }
+    .metric-val { font-size: 18px; font-weight: 700; margin-top: 2px; color: var(--navy); }
 
-    /* Colorful KPIs */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-      margin-bottom: 18px;
-    }
-    .kpi {
-      border-radius: var(--radius);
-      padding: 18px 20px;
-      color: #fff;
-      box-shadow: 0 14px 28px -12px rgba(15, 23, 42, 0.25);
-    }
-    .kpi.income { background: linear-gradient(135deg, #059669, #0d9488); }
-    .kpi.due { background: linear-gradient(135deg, #e11d48, #db2777); }
-    .kpi.active { background: linear-gradient(135deg, #2563eb, #4f46e5); }
-    .kpi.warn { background: linear-gradient(135deg, #f59e0b, #ea580c); }
+    /* KPIs */
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .kpi { border-radius: var(--radius); padding: 18px 20px; color: #fff; box-shadow: 0 14px 28px -12px rgba(11, 44, 107, 0.25); }
+    .kpi.income { background: linear-gradient(135deg, var(--green-dark), var(--green)); }
+    .kpi.due { background: linear-gradient(135deg, #e11d48, #be123c); }
+    .kpi.active { background: linear-gradient(135deg, var(--navy), var(--blue)); }
+    .kpi.warn { background: linear-gradient(135deg, #d97706, #65a30d); }
     .kpi-title { font-size: 13.5px; opacity: 0.92; font-weight: 600; }
     .kpi-value { font-size: 28px; font-weight: 700; margin-top: 6px; }
 
     /* Table */
     .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
     .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; }
-    table { width: 100%; border-collapse: collapse; min-width: 960px; font-size: 14px; }
-    th {
-      background: linear-gradient(180deg, #f8fafc, #eef2f7);
-      color: #334155;
-      font-weight: 700;
-      padding: 12px 10px;
-      text-align: left;
-      border-bottom: 1px solid var(--border);
-      white-space: nowrap;
-    }
+    table { width: 100%; border-collapse: collapse; min-width: 920px; font-size: 14px; }
+    th { background: #eef6f1; color: var(--navy); font-weight: 700; padding: 12px 10px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
     td { padding: 11px 10px; border-bottom: 1px solid var(--border); vertical-align: middle; }
-    tbody tr:hover { background: #f3f8ff; }
+    tbody tr:hover { background: #f3faf5; }
 
     .badge { display: inline-flex; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; }
-    .badge.active { background: #d1fae5; color: #065f46; }
-    .badge.unused { background: #dbeafe; color: #1e40af; }
-    .badge.expired { background: #ffe4e6; color: #9f1239; }
+    .badge.active, .badge.approved { background: #dcfce7; color: #166534; }
+    .badge.unused, .badge.pending { background: #dbeafe; color: #1e40af; }
+    .badge.expired, .badge.rejected { background: #ffe4e6; color: #9f1239; }
     .badge.suspended { background: #fef3c7; color: #92400e; }
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; }
     .actions { display: flex; gap: 5px; flex-wrap: wrap; }
 
-    .print-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 12px; }
-    .ticket {
-      border: 2px dashed #6366f1;
-      border-radius: 16px;
-      padding: 14px;
-      text-align: center;
-      background: linear-gradient(180deg, #ffffff 0%, #f5f7ff 100%);
+    /* Attractive Voucher Card */
+    .print-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+    .voucher-card {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 2px solid #16a34a;
+      background: linear-gradient(160deg, #ffffff 0%, #f1f9f4 62%, #e6f2ff 100%);
+      box-shadow: 0 14px 28px -14px rgba(11, 44, 107, 0.25);
+      page-break-inside: avoid;
     }
-    .ticket-code { font-size: 21px; font-weight: 700; color: #1e3a8a; margin: 6px 0; }
-
-    /* Modal */
-    .modal-backdrop {
-      position: fixed; inset: 0;
-      background: rgba(15, 23, 42, 0.55);
-      backdrop-filter: blur(4px);
-      display: grid; place-items: center;
-      z-index: 60; padding: 16px;
-    }
-    .modal-card {
-      width: 100%; max-width: 480px;
-      max-height: 85vh; overflow-y: auto;
-      background: #fff; border-radius: 20px; padding: 22px;
-      border: 1px solid var(--border);
-      box-shadow: 0 26px 60px -15px rgba(15, 23, 42, 0.45);
-    }
-
-    .blocklist-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 12px;
-      border: 1px solid #fecdd3;
-      background: #fff1f2;
-      border-radius: 12px;
-      margin-bottom: 8px;
-      font-size: 13.5px;
-    }
-
-    /* Centered Toast */
-    .toast {
-      position: fixed;
-      top: 50%;
-      left: 50%;
-      z-index: 95;
-      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+    .voucher-head {
+      display: flex; align-items: center; gap: 10px;
+      padding: 12px 14px;
+      background: linear-gradient(115deg, var(--navy), var(--green-dark));
       color: #fff;
-      padding: 15px 24px;
-      border-radius: 16px;
-      font-size: 15px;
-      font-weight: 600;
-      text-align: center;
-      max-width: min(90vw, 440px);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      box-shadow: 0 24px 55px -12px rgba(15, 23, 42, 0.65);
-      opacity: 0;
-      transform: translate(-50%, -42%) scale(0.94);
-      transition: opacity 0.2s ease, transform 0.2s ease;
-      pointer-events: none;
     }
-    .toast.show {
-      opacity: 1;
-      transform: translate(-50%, -50%) scale(1);
+    .voucher-logo {
+      width: 42px; height: 42px; border-radius: 11px; background: #fff;
+      overflow: hidden; display: grid; place-items: center; color: var(--navy); font-weight: 800; flex-shrink: 0;
+    }
+    .voucher-logo img { width: 100%; height: 100%; object-fit: cover; }
+    .voucher-brand { font-family: "Plus Jakarta Sans", sans-serif; font-size: 16px; font-weight: 800; line-height: 1.1; }
+    .voucher-tag { font-size: 10.5px; opacity: 0.9; }
+    .voucher-body { padding: 14px; }
+    .voucher-code-box {
+      text-align: center; padding: 10px; border-radius: 12px;
+      border: 2px dashed #16a34a; background: #fff; margin-bottom: 12px;
+    }
+    .voucher-code { font-family: "Plus Jakarta Sans", monospace; font-size: 22px; font-weight: 800; color: var(--navy); letter-spacing: 1px; }
+    .voucher-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 13px; }
+    .voucher-meta div { background: rgba(255, 255, 255, 0.85); padding: 7px 10px; border-radius: 10px; border: 1px solid var(--border); }
+    .voucher-meta span { display: block; font-size: 11px; color: var(--muted); }
+    .voucher-foot {
+      padding: 8px 14px; background: #eef6f1; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; font-size: 11.5px; color: var(--navy); font-weight: 600;
     }
 
+    /* Modal & Toast */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(11, 27, 51, 0.56); backdrop-filter: blur(4px); display: grid; place-items: center; z-index: 60; padding: 16px; }
+    .modal-card { width: 100%; max-width: 480px; max-height: 85vh; overflow-y: auto; background: #fff; border-radius: 20px; padding: 22px; border: 1px solid var(--border); }
+    .blocklist-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border: 1px solid #fecdd3; background: #fff1f2; border-radius: 12px; margin-bottom: 8px; font-size: 13.5px; }
+
+    .toast {
+      position: fixed; top: 50%; left: 50%; z-index: 95;
+      background: linear-gradient(135deg, var(--navy), var(--green-dark)); color: #fff;
+      padding: 15px 24px; border-radius: 16px; font-size: 15px; font-weight: 600; text-align: center;
+      max-width: min(90vw, 440px); border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 24px 55px -12px rgba(11, 44, 107, 0.65);
+      opacity: 0; transform: translate(-50%, -42%) scale(0.94); transition: opacity 0.2s ease, transform 0.2s ease; pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
     .hidden { display: none !important; }
 
     @media print {
@@ -373,44 +227,66 @@
   <div class="app-shell">
     <header class="topbar no-print">
       <div class="brand">
-        <div class="brand-logo" id="brandLogoBox">
-          <img src="logo.png" alt="আরাফাত ওয়াইফাই লোগো" onerror="this.parentElement.textContent='আ';" />
+        <div class="brand-logo">
+          <img src="logo.png" alt="ARALINK Logo" onerror="this.parentElement.textContent='A';" />
         </div>
         <div>
-          <div class="brand-title">আরাফাত ওয়াইফাই</div>
-          <div class="brand-sub">ভাউচার, মেয়াদ, MAC ও বকেয়া ম্যানেজমেন্ট</div>
+          <div class="brand-title">ARALINK</div>
+          <div class="brand-sub">ARAFAT TECHNOLOGIES • Connecting the Future</div>
         </div>
       </div>
       <nav class="nav-group">
-        <button id="tabCustomerBtn" class="btn btn-nav active" onclick="switchTab('customer')">কাস্টমার প্যানেল</button>
+        <button id="tabCustomerBtn" class="btn btn-nav active" onclick="switchTab('customer')">কাস্টমার পোর্টাল</button>
         <button id="tabAdminBtn" class="btn btn-nav" onclick="switchTab('admin')">অ্যাডমিন প্যানেল</button>
         <button id="logoutBtn" class="btn btn-logout hidden" onclick="logout()">লগআউট</button>
       </nav>
     </header>
 
-    <section id="customerSection" class="card no-print">
-      <div class="hero-check">
-        <div class="hero-badge">কাস্টমার সেলফ-চেক</div>
-        <h1 class="hero-title">আপনার ভাউচারের মেয়াদ ও বকেয়া দেখুন</h1>
-        <p class="hero-sub">আরাফাত ওয়াইফাই ভাউচার কোড লিখলেই সংযোগের বর্তমান অবস্থা, অবশিষ্ট সময় এবং বকেয়া টাকার হিসাব দেখতে পারবেন।</p>
-        <div class="search-box">
-          <input id="checkCodeInput" placeholder="যেমন: WF-A1B2C" onkeydown="if(event.key==='Enter') checkVoucherSelf()" />
-          <button class="btn btn-primary" onclick="checkVoucherSelf()">যাচাই করুন</button>
+    <!-- Customer Section -->
+    <section id="customerSection" class="no-print">
+      <div class="customer-grid">
+        <div class="card">
+          <div class="hero-badge">নতুন প্যাকেজ অর্ডার</div>
+          <h2 class="card-title" style="margin-bottom:4px;">প্যাকেজ রিকোয়েস্ট পাঠান</h2>
+          <p class="card-desc" style="margin-bottom:14px;">আপনার নাম, ফোন নম্বর ও পছন্দের প্যাকেজ সিলেক্ট করুন। অ্যাডমিন অনুমোদন করলে ভাউচার চালু হবে।</p>
+          <div class="grid-form" style="grid-template-columns:1fr;">
+            <div class="field"><label>আপনার নাম</label><input id="reqName" placeholder="যেমন: রাফি ইসলাম" /></div>
+            <div class="field"><label>ফোন নম্বর</label><input id="reqPhone" placeholder="01XXXXXXXXX" /></div>
+            <div class="field">
+              <label>প্যাকেজ সিলেক্ট করুন</label>
+              <select id="reqPlanSelect"></select>
+            </div>
+            <div class="field"><label>পেমেন্ট নোট / TrxID (ঐচ্ছিক)</label><input id="reqNote" placeholder="যেমন: bKash 8X9A12" /></div>
+          </div>
+          <div style="margin-top:14px;">
+            <button id="reqSubmitBtn" class="btn btn-primary" style="width:100%;" onclick="submitCustomerRequest()">রিকোয়েস্ট পাঠান</button>
+          </div>
         </div>
-        <div id="selfCheckResult"></div>
+
+        <div class="card">
+          <div class="hero-badge">ভাউচার সেলফ-চেক</div>
+          <h2 class="card-title" style="margin-bottom:4px;">মেয়াদ ও বকেয়া যাচাই</h2>
+          <p class="card-desc" style="margin-bottom:14px;">আপনার ARALINK ভাউচার কোড লিখলে বর্তমান অবস্থা ও অবশিষ্ট সময় দেখাবে।</p>
+          <div class="search-box">
+            <input id="checkCodeInput" placeholder="যেমন: ARA-A1B2C" onkeydown="if(event.key==='Enter') checkVoucherSelf()" />
+            <button class="btn btn-primary" onclick="checkVoucherSelf()">যাচাই</button>
+          </div>
+          <div id="selfCheckResult"></div>
+        </div>
       </div>
     </section>
 
+    <!-- Admin Login -->
     <section id="loginSection" class="card hidden no-print" style="max-width:440px; margin:24px auto;">
       <div class="card-head">
         <div>
-          <h2 class="card-title">অ্যাডমিন লগইন</h2>
-          <p class="card-desc">আরাফাত ওয়াইফাই ড্যাশবোর্ডে প্রবেশ করতে ইমেইল ও পাসওয়ার্ড দিন</p>
+          <h2 class="card-title">ARALINK অ্যাডমিন লগইন</h2>
+          <p class="card-desc">ARAFAT TECHNOLOGIES ড্যাশবোর্ডে প্রবেশ করুন</p>
         </div>
       </div>
       <div class="grid-form" style="grid-template-columns:1fr;">
-        <div class="field"><label for="loginEmail">ইমেইল</label><input id="loginEmail" type="email" placeholder="admin@example.com" /></div>
-        <div class="field"><label for="loginPassword">পাসওয়ার্ড</label><input id="loginPassword" type="password" placeholder="••••••••" onkeydown="if(event.key==='Enter') login()" /></div>
+        <div class="field"><label>ইমেইল</label><input id="loginEmail" type="email" placeholder="admin@example.com" /></div>
+        <div class="field"><label>পাসওয়ার্ড</label><input id="loginPassword" type="password" placeholder="••••••••" onkeydown="if(event.key==='Enter') login()" /></div>
       </div>
       <div style="margin-top:16px; display:flex; gap:10px; align-items:center;">
         <button class="btn btn-primary" onclick="login()">প্রবেশ করুন</button>
@@ -418,21 +294,69 @@
       </div>
     </section>
 
+    <!-- Admin Dashboard -->
     <section id="adminDashboard" class="hidden">
       <div class="kpi-grid no-print">
         <div class="kpi income"><div class="kpi-title">মোট আদায়</div><div class="kpi-value" id="statIncome">৳0</div></div>
         <div class="kpi due"><div class="kpi-title">মোট বকেয়া</div><div class="kpi-value" id="statDue">৳0</div></div>
         <div class="kpi active"><div class="kpi-title">সক্রিয় সংযোগ</div><div class="kpi-value" id="statActive">0</div></div>
-        <div class="kpi warn"><div class="kpi-title">২৪ ঘণ্টায় মেয়াদ শেষ</div><div class="kpi-value" id="statExpiring">0</div></div>
+        <div class="kpi warn"><div class="kpi-title">পেন্ডিং রিকোয়েস্ট</div><div class="kpi-value" id="statPendingReq">0</div></div>
       </div>
 
+      <!-- Pending Customer Requests -->
+      <div class="card no-print">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">কাস্টমার প্যাকেজ রিকোয়েস্ট</h2>
+            <p class="card-desc">Approve চাপলেই স্বয়ংক্রিয়ভাবে কাস্টমারের নাম, ফোন নম্বর ও প্যাকেজসহ ভাউচার তৈরি হবে</p>
+          </div>
+          <button class="btn btn-soft btn-sm" onclick="loadRequests()">রিকোয়েস্ট রিফ্রেশ</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>নাম</th><th>ফোন</th><th>প্যাকেজ</th><th>মেয়াদ</th><th>মূল্য</th><th>নোট</th><th>স্ট্যাটাস</th><th>অ্যাকশন</th>
+              </tr>
+            </thead>
+            <tbody id="requestsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Package Management -->
+      <div class="card no-print">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">প্যাকেজ ম্যানেজমেন্ট</h2>
+            <p class="card-desc">কাস্টমার পোর্টালে দেখানোর জন্য নতুন প্যাকেজ তৈরি বা পরিচালনা করুন</p>
+          </div>
+        </div>
+        <div class="grid-form">
+          <div class="field"><label>প্যাকেজের নাম</label><input id="pName" placeholder="যেমন: ৭ দিন প্যাকেজ" /></div>
+          <div class="field"><label>মেয়াদ (ঘণ্টা)</label><input id="pHours" type="number" value="168" min="1" /></div>
+          <div class="field"><label>মূল্য (৳)</label><input id="pPrice" type="number" value="100" min="0" /></div>
+          <div class="field"><label>স্পিড নোট (ঐচ্ছিক)</label><input id="pSpeed" placeholder="যেমন: 10 Mbps Unlimited" /></div>
+        </div>
+        <div style="margin-top:12px;">
+          <button class="btn btn-primary" onclick="createPlan()">প্যাকেজ যুক্ত করুন</button>
+        </div>
+        <div class="table-wrap" style="margin-top:14px;">
+          <table>
+            <thead><tr><th>প্যাকেজ</th><th>মেয়াদ</th><th>মূল্য</th><th>স্পিড নোট</th><th>অবস্থা</th><th>অ্যাকশন</th></tr></thead>
+            <tbody id="plansBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Manual Voucher Generator -->
       <div class="card no-print">
         <div class="card-head">
           <div>
             <h2 class="card-title">নতুন ভাউচার / বাল্ক তৈরি</h2>
-            <p class="card-desc">একক বা একাধিক ভাউচার তৈরি করে সরাসরি প্রিন্ট করুন</p>
+            <p class="card-desc">সরাসরি ভাউচার তৈরি করে প্রিন্ট করুন</p>
           </div>
-          <button class="btn btn-soft" onclick="window.print()">প্রিন্ট / PDF</button>
+          <button class="btn btn-soft" onclick="window.print()">সব ভাউচার প্রিন্ট / PDF</button>
         </div>
         <div class="grid-form">
           <div class="field"><label>গ্রাহকের নাম</label><input id="vName" placeholder="যেমন: করিম মিয়া" /></div>
@@ -443,11 +367,12 @@
           <div class="field"><label>মূল্য (৳)</label><input id="vPrice" type="number" value="20" min="0" /></div>
           <div class="field"><label>সংখ্যা (বাল্ক)</label><input id="vQty" type="number" value="1" min="1" max="50" /></div>
         </div>
-        <div style="margin-top:16px;">
+        <div style="margin-top:14px;">
           <button id="createBtn" class="btn btn-primary" onclick="createVouchers()">ভাউচার তৈরি করুন</button>
         </div>
       </div>
 
+      <!-- Ledger Table -->
       <div class="card no-print">
         <div class="card-head">
           <div>
@@ -457,30 +382,27 @@
           <div class="nav-group">
             <button class="btn btn-blocklist btn-sm" onclick="openTodayBlocklist()">Today Blocklist</button>
             <button class="btn btn-warn btn-sm" onclick="copyBlockedMacs()">ব্লক MAC কপি</button>
-            <button class="btn btn-soft btn-sm" onclick="exportCsv()">CSV ডাউনলোড</button>
+            <button class="btn btn-soft btn-sm" onclick="exportCsv()">CSV</button>
             <button class="btn btn-soft btn-sm" onclick="syncAndLoad()">রিফ্রেশ</button>
           </div>
         </div>
-
         <div class="toolbar">
           <input id="searchInput" class="input-control" oninput="renderTable()" placeholder="কোড, নাম বা MAC দিয়ে খুঁজুন..." style="max-width:280px;" />
-          <select id="filterStatus" class="input-control" onchange="renderTable()" style="max-width:240px;">
+          <select id="filterStatus" class="input-control" onchange="renderTable()" style="max-width:230px;">
             <option value="all">সবগুলো স্ট্যাটাস</option>
-            <option value="active">সক্রিয় (Active)</option>
-            <option value="expiring">২৪ ঘণ্টায় মেয়াদ শেষ</option>
-            <option value="expired">মেয়াদ শেষ (Expired)</option>
-            <option value="suspended">স্থগিত (Suspended)</option>
+            <option value="active">সক্রিয়</option>
+            <option value="expired">মেয়াদ শেষ</option>
+            <option value="suspended">স্থগিত</option>
             <option value="due">বকেয়া আছে</option>
-            <option value="unused">অব্যবহৃত (Unused)</option>
+            <option value="unused">অব্যবহৃত</option>
           </select>
         </div>
-
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>কোড</th><th>গ্রাহক</th><th>MAC ঠিকানা</th><th>প্ল্যান</th><th>অবস্থা</th>
-                <th>বাকি সময়</th><th>মূল্য</th><th>আদায়</th><th>বকেয়া</th><th>অ্যাকশন</th>
+                <th>কোড</th><th>গ্রাহক</th><th>ফোন</th><th>MAC</th><th>প্ল্যান</th>
+                <th>অবস্থা</th><th>বাকি সময়</th><th>মূল্য</th><th>আদায়</th><th>বকেয়া</th><th>অ্যাকশন</th>
               </tr>
             </thead>
             <tbody id="ledgerBody"></tbody>
@@ -488,68 +410,59 @@
         </div>
       </div>
 
+      <!-- Attractive Printable Voucher Cards -->
       <div class="card">
         <div class="card-head no-print">
           <div>
-            <h2 class="card-title">প্রিন্টেবল ভাউচার কার্ড</h2>
-            <p class="card-desc">সর্বশেষ তৈরি ভাউচারগুলো এখান থেকে প্রিন্ট করুন</p>
+            <h2 class="card-title">ARALINK ভাউচার কার্ড</h2>
+            <p class="card-desc">Approve করা বা নতুন তৈরি ভাউচার কার্ডগুলো এখান থেকে প্রিন্ট করুন</p>
           </div>
+          <button class="btn btn-primary btn-sm" onclick="window.print()">কার্ড প্রিন্ট করুন</button>
         </div>
         <div id="printGrid" class="print-grid">
-          <div style="color:var(--muted); font-size:14px;">এখনো কোনো নতুন ভাউচার তৈরি করা হয়নি।</div>
+          <div style="color:var(--muted); font-size:14px;">এখনো কোনো ভাউচার কার্ড তৈরি হয়নি।</div>
         </div>
       </div>
     </section>
   </div>
 
-  <!-- Today Blocklist Modal -->
+  <!-- Modals -->
   <div id="blocklistModal" class="modal-backdrop hidden">
     <div class="modal-card">
       <h3 style="margin:0 0 4px; color:#be123c;">Today Blocklist</h3>
-      <p style="margin:0 0 14px; font-size:13.5px; color:var(--muted);">মেয়াদ শেষ বা স্থগিত হওয়া ডিভাইসগুলো নিচে দেখানো হলো</p>
+      <p style="margin:0 0 14px; font-size:13.5px; color:var(--muted);">মেয়াদ শেষ বা স্থগিত হওয়া ডিভাইস</p>
       <div id="blocklistItems"></div>
-      <div style="margin-top:16px; display:flex; justify-content:flex-end; gap:8px; flex-wrap:wrap;">
-        <button class="btn btn-soft" onclick="closeTodayBlocklist()">বন্ধ করুন</button>
-        <button class="btn btn-blocklist" onclick="copyBlockedMacs()">সব MAC কপি করুন</button>
+      <div style="margin-top:16px; display:flex; justify-content:flex-end; gap:8px;">
+        <button class="btn btn-soft" onclick="closeTodayBlocklist()">বন্ধ</button>
+        <button class="btn btn-blocklist" onclick="copyBlockedMacs()">সব MAC কপি</button>
       </div>
     </div>
   </div>
 
-  <!-- Payment Modal -->
   <div id="paymentModal" class="modal-backdrop hidden">
     <div class="modal-card">
       <h3 style="margin:0 0 4px;">পেমেন্ট গ্রহণ</h3>
       <p id="payModalSub" style="margin:0 0 14px; font-size:13.5px; color:var(--muted);"></p>
       <div class="grid-form" style="grid-template-columns:1fr;">
         <div class="field"><label>জমার পরিমাণ (৳)</label><input id="payAmount" type="number" step="0.01" /></div>
-        <div class="field">
-          <label>পেমেন্ট মাধ্যম</label>
-          <select id="payMethod">
-            <option value="cash">ক্যাশ (Cash)</option>
-            <option value="bkash">বিকাশ (bKash)</option>
-            <option value="nagad">নগদ (Nagad)</option>
-            <option value="bank">ব্যাংক</option>
-            <option value="other">অন্যান্য</option>
-          </select>
-        </div>
-        <div class="field"><label>নোট (ঐচ্ছিক)</label><input id="payNote" placeholder="যেমন: আংশিক পরিশোধ" /></div>
+        <div class="field"><label>মাধ্যম</label><select id="payMethod"><option value="cash">ক্যাশ</option><option value="bkash">বিকাশ</option><option value="nagad">নগদ</option><option value="bank">ব্যাংক</option></select></div>
+        <div class="field"><label>নোট</label><input id="payNote" /></div>
       </div>
       <div style="margin-top:16px; display:flex; justify-content:flex-end; gap:8px;">
         <button class="btn btn-soft" onclick="closePaymentModal()">বাতিল</button>
-        <button class="btn btn-primary" onclick="submitPayment()">সেভ করুন</button>
+        <button class="btn btn-primary" onclick="submitPayment()">সেভ</button>
       </div>
     </div>
   </div>
 
-  <!-- MAC Modal -->
   <div id="macModal" class="modal-backdrop hidden">
     <div class="modal-card">
       <h3 style="margin:0 0 4px;">MAC ঠিকানা আপডেট</h3>
-      <p id="macModalSub" style="margin:0 0 14px; font-size:13.5px; color:var(--muted);">খালি রাখলে MAC মুছে যাবে। ফরম্যাট: AA:BB:CC:DD:EE:FF</p>
+      <p id="macModalSub" style="margin:0 0 14px; font-size:13.5px; color:var(--muted);"></p>
       <div class="field"><label>MAC ঠিকানা</label><input id="macInput" placeholder="AA:BB:CC:DD:EE:FF" /></div>
       <div style="margin-top:16px; display:flex; justify-content:flex-end; gap:8px;">
         <button class="btn btn-soft" onclick="closeMacModal()">বাতিল</button>
-        <button class="btn btn-primary" onclick="submitMac()">আপডেট করুন</button>
+        <button class="btn btn-primary" onclick="submitMac()">আপডেট</button>
       </div>
     </div>
   </div>
@@ -561,18 +474,17 @@
     const SUPABASE_ANON_KEY = "sb_publishable_aXKk1oDg9DFUQNvzK03OuQ_VeoVoaWt";
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
+    let plansData = [];
+    let requestsData = [];
     let ledgerData = [];
     let activePayVoucherId = null;
     let activeMacVoucherId = null;
-    const STATUS_BN = { active: "সক্রিয়", unused: "অব্যবহৃত", expired: "মেয়াদ শেষ", suspended: "স্থগিত" };
+    const STATUS_BN = { active: "সক্রিয়", unused: "অব্যবহৃত", expired: "মেয়াদ শেষ", suspended: "স্থগিত", pending: "পেন্ডিং", approved: "অনুমোদিত", rejected: "বাতিল" };
 
-    function escapeHtml(str = "") {
-      return String(str).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
-    }
+    function escapeHtml(str = "") { return String(str).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m])); }
     function showToast(msg) {
       const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.classList.add("show");
+      el.textContent = msg; el.classList.add("show");
       clearTimeout(window.__toastTimer);
       window.__toastTimer = setTimeout(() => el.classList.remove("show"), 3200);
     }
@@ -582,6 +494,38 @@
       if (!cleaned) return null;
       return /^([0-9A-F]{2}:){5}[0-9A-F]{2}$/.test(cleaned) ? cleaned : "__INVALID__";
     }
+    function genCode() { return "ARA-" + Math.random().toString(36).substring(2, 7).toUpperCase(); }
+
+    function renderVoucherCards(vouchers) {
+      if (!vouchers || !vouchers.length) return;
+      document.getElementById("printGrid").innerHTML = vouchers.map(v => `
+        <div class="voucher-card">
+          <div class="voucher-head">
+            <div class="voucher-logo"><img src="logo.png" alt="ARALINK" onerror="this.parentElement.textContent='A';" /></div>
+            <div>
+              <div class="voucher-brand">ARALINK</div>
+              <div class="voucher-tag">ARAFAT TECHNOLOGIES • Connecting the Future</div>
+            </div>
+          </div>
+          <div class="voucher-body">
+            <div class="voucher-code-box">
+              <div style="font-size:11px; color:var(--muted); font-weight:600;">WIFI VOUCHER CODE</div>
+              <div class="voucher-code">${escapeHtml(v.voucher_code)}</div>
+            </div>
+            <div class="voucher-meta">
+              <div><span>গ্রাহক</span><strong>${escapeHtml(v.customer_name || "—")}</strong></div>
+              <div><span>ফোন</span><strong>${escapeHtml(v.phone || "—")}</strong></div>
+              <div><span>প্যাকেজ</span><strong>${escapeHtml(v.plan_name)} (${v.duration_hours} ঘ.)</strong></div>
+              <div><span>মূল্য</span><strong>৳${Number(v.price || 0)}</strong></div>
+            </div>
+          </div>
+          <div class="voucher-foot">
+            <span>Status: ${escapeHtml(STATUS_BN[v.status] || v.status)}</span>
+            <span>${v.mac_address ? "MAC: " + escapeHtml(v.mac_address) : "Self Portal"}</span>
+          </div>
+        </div>`).join("");
+    }
+
     async function switchTab(tab) {
       const isCustomer = tab === "customer";
       document.getElementById("customerSection").classList.toggle("hidden", !isCustomer);
@@ -590,16 +534,19 @@
       if (isCustomer) {
         document.getElementById("loginSection").classList.add("hidden");
         document.getElementById("adminDashboard").classList.add("hidden");
+        await loadPublicPlans();
       } else await checkAuth();
     }
+
     async function checkAuth() {
       const { data: { session } } = await sb.auth.getSession();
       const loggedIn = Boolean(session);
       document.getElementById("loginSection").classList.toggle("hidden", loggedIn);
       document.getElementById("adminDashboard").classList.toggle("hidden", !loggedIn);
       document.getElementById("logoutBtn").classList.toggle("hidden", !loggedIn);
-      if (loggedIn) await syncAndLoad();
+      if (loggedIn) { await loadPlans(); await loadRequests(); await syncAndLoad(); }
     }
+
     async function login() {
       const email = document.getElementById("loginEmail").value.trim();
       const password = document.getElementById("loginPassword").value;
@@ -607,141 +554,228 @@
       errEl.textContent = "";
       const { error } = await sb.auth.signInWithPassword({ email, password });
       if (error) errEl.textContent = `লগইন ব্যর্থ: ${error.message}`;
-      else { showToast("সফলভাবে লগইন হয়েছে"); await checkAuth(); }
+      else { showToast("ARALINK অ্যাডমিনে লগইন হয়েছে"); await checkAuth(); }
     }
-    async function logout() { await sb.auth.signOut(); showToast("লগআউট হয়েছে"); await switchTab("customer"); }
+    async function logout() { await sb.auth.signOut(); await switchTab("customer"); }
+
+    async function loadPublicPlans() {
+      const sel = document.getElementById("reqPlanSelect");
+      const { data, error } = await sb.from("hotspot_plans").select("*").eq("is_active", true).order("price", { ascending: true });
+      if (error || !data || !data.length) {
+        sel.innerHTML = `<option value="">কোনো সক্রিয় প্যাকেজ নেই</option>`;
+        return;
+      }
+      plansData = data;
+      sel.innerHTML = data.map(p => `<option value="${p.id}">${escapeHtml(p.plan_name)} — ${p.duration_hours} ঘ. — ৳${p.price}${p.speed_note ? ` (${escapeHtml(p.speed_note)})` : ""}</option>`).join("");
+    }
+
+    async function submitCustomerRequest() {
+      const name = document.getElementById("reqName").value.trim();
+      const phone = document.getElementById("reqPhone").value.trim();
+      const planId = document.getElementById("reqPlanSelect").value;
+      const note = document.getElementById("reqNote").value.trim() || null;
+      if (!name || !phone || !planId) return showToast("নাম, ফোন নম্বর ও প্যাকেজ সিলেক্ট করুন");
+      const plan = plansData.find(p => String(p.id) === String(planId));
+      if (!plan) return showToast("প্যাকেজ পাওয়া যায়নি");
+
+      const btn = document.getElementById("reqSubmitBtn");
+      btn.disabled = true;
+      const { error } = await sb.from("hotspot_requests").insert({
+        customer_name: name, phone, plan_name: plan.plan_name,
+        duration_hours: plan.duration_hours, price: plan.price, payment_note: note, status: "pending"
+      });
+      btn.disabled = false;
+      if (error) return showToast(`রিকোয়েস্ট পাঠানো যায়নি: ${error.message}`);
+      document.getElementById("reqName").value = "";
+      document.getElementById("reqPhone").value = "";
+      document.getElementById("reqNote").value = "";
+      showToast("আপনার প্যাকেজ রিকোয়েস্ট জমা হয়েছে!");
+    }
 
     async function checkVoucherSelf() {
       const code = document.getElementById("checkCodeInput").value.trim();
       const box = document.getElementById("selfCheckResult");
       if (!code) return showToast("ভাউচার কোড লিখুন");
-      box.innerHTML = `<div class="status-card" style="color:var(--muted);">তথ্য খোঁজা হচ্ছে...</div>`;
+      box.innerHTML = `<div class="status-card" style="color:var(--muted);">যাচাই করা হচ্ছে...</div>`;
       const { data, error } = await sb.rpc("check_voucher_status", { p_code: code });
       if (error || !data || !data.length) {
         box.innerHTML = `<div class="status-card" style="color:#be123c; font-weight:600;">এই কোডের কোনো ভাউচার পাওয়া যায়নি।</div>`;
         return;
       }
-      const v = data[0];
-      const st = v.live_status || "unused";
+      const v = data[0]; const st = v.live_status || "unused";
       box.innerHTML = `
         <div class="status-card">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
-            <div><div style="font-size:12.5px; color:var(--muted);">ভাউচার কোড</div><div class="mono" style="font-size:22px; font-weight:700;">${escapeHtml(v.voucher_code)}</div></div>
-            <div style="display:flex; gap:8px; align-items:center;">
-              <button class="btn btn-soft btn-sm" onclick="copyText('${escapeHtml(v.voucher_code)}')">কোড কপি</button>
-              <span class="badge ${escapeHtml(st)}">${STATUS_BN[st] || st}</span>
-            </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <strong class="mono" style="font-size:19px;">${escapeHtml(v.voucher_code)}</strong>
+            <span class="badge ${escapeHtml(st)}">${STATUS_BN[st] || st}</span>
           </div>
           <div class="status-metrics">
             <div class="metric-box"><div class="metric-label">প্ল্যান</div><div class="metric-val">${escapeHtml(v.plan_name)}</div></div>
-            <div class="metric-box"><div class="metric-label">বাকি সময়</div><div class="metric-val">${Number(v.remaining_hours || 0).toFixed(1)} ঘণ্টা</div></div>
-            <div class="metric-box"><div class="metric-label">মোট মূল্য</div><div class="metric-val">৳${Number(v.total_price || 0)}</div></div>
-            <div class="metric-box"><div class="metric-label">বকেয়া</div><div class="metric-val" style="color:${Number(v.due_amount) > 0 ? "#be123c" : "#059669"};">৳${Number(v.due_amount || 0)}</div></div>
+            <div class="metric-box"><div class="metric-label">বাকি সময়</div><div class="metric-val">${Number(v.remaining_hours || 0).toFixed(1)} ঘ.</div></div>
+            <div class="metric-box"><div class="metric-label">বকেয়া</div><div class="metric-val" style="color:${Number(v.due_amount) > 0 ? "#be123c" : "#15803d"};">৳${Number(v.due_amount || 0)}</div></div>
           </div>
         </div>`;
     }
 
-    function genCode() { return "WF-" + Math.random().toString(36).substring(2, 7).toUpperCase(); }
+    async function loadPlans() {
+      const { data, error } = await sb.from("hotspot_plans").select("*").order("created_at", { ascending: false });
+      if (error) return;
+      const body = document.getElementById("plansBody");
+      if (!data.length) return (body.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--muted);">কোনো প্যাকেজ নেই</td></tr>`);
+      body.innerHTML = data.map(p => `
+        <tr>
+          <td><strong>${escapeHtml(p.plan_name)}</strong></td>
+          <td>${p.duration_hours} ঘ.</td>
+          <td>৳${Number(p.price)}</td>
+          <td>${escapeHtml(p.speed_note || "—")}</td>
+          <td><span class="badge ${p.is_active ? "active" : "expired"}">${p.is_active ? "চালু" : "বন্ধ"}</span></td>
+          <td class="actions">
+            <button class="btn btn-soft btn-sm" onclick="togglePlan('${p.id}', ${!p.is_active})">${p.is_active ? "বন্ধ" : "চালু"}</button>
+            <button class="btn btn-danger btn-sm" onclick="deletePlan('${p.id}')">ডিলিট</button>
+          </td>
+        </tr>`).join("");
+    }
+
+    async function createPlan() {
+      const plan_name = document.getElementById("pName").value.trim();
+      const duration_hours = parseInt(document.getElementById("pHours").value, 10) || 24;
+      const price = parseFloat(document.getElementById("pPrice").value) || 0;
+      const speed_note = document.getElementById("pSpeed").value.trim() || null;
+      if (!plan_name) return showToast("প্যাকেজের নাম লিখুন");
+      const { error } = await sb.from("hotspot_plans").insert({ plan_name, duration_hours, price, speed_note, is_active: true });
+      if (error) return showToast(`প্যাকেজ তৈরি হয়নি: ${error.message}`);
+      document.getElementById("pName").value = ""; document.getElementById("pSpeed").value = "";
+      showToast("নতুন প্যাকেজ যুক্ত হয়েছে"); await loadPlans();
+    }
+
+    async function togglePlan(id, is_active) {
+      await sb.from("hotspot_plans").update({ is_active }).eq("id", id);
+      showToast("প্যাকেজ আপডেট হয়েছে"); await loadPlans();
+    }
+    async function deletePlan(id) {
+      if (!confirm("প্যাকেজটি ডিলিট করবেন?")) return;
+      await sb.from("hotspot_plans").delete().eq("id", id);
+      showToast("প্যাকেজ ডিলিট হয়েছে"); await loadPlans();
+    }
+
+    async function loadRequests() {
+      const { data, error } = await sb.from("hotspot_requests").select("*").order("created_at", { ascending: false });
+      if (error) return;
+      requestsData = data || [];
+      document.getElementById("statPendingReq").textContent = requestsData.filter(r => r.status === "pending").length;
+      const body = document.getElementById("requestsBody");
+      if (!requestsData.length) return (body.innerHTML = `<tr><td colspan="8" style="text-align:center; color:var(--muted);">কোনো রিকোয়েস্ট নেই</td></tr>`);
+      body.innerHTML = requestsData.map(r => `
+        <tr>
+          <td><strong>${escapeHtml(r.customer_name)}</strong></td>
+          <td class="mono">${escapeHtml(r.phone)}</td>
+          <td>${escapeHtml(r.plan_name)}</td>
+          <td>${r.duration_hours} ঘ.</td>
+          <td>৳${Number(r.price)}</td>
+          <td>${escapeHtml(r.payment_note || "—")}</td>
+          <td><span class="badge ${escapeHtml(r.status)}">${STATUS_BN[r.status] || r.status}</span></td>
+          <td class="actions">
+            ${r.status === "pending" ? `
+              <button class="btn btn-approve btn-sm" onclick="approveRequest('${r.id}')">Approve</button>
+              <button class="btn btn-danger btn-sm" onclick="rejectRequest('${r.id}')">Reject</button>
+            ` : `<span style="color:var(--muted); font-size:12px;">সম্পন্ন</span>`}
+          </td>
+        </tr>`).join("");
+    }
+
+    async function approveRequest(id) {
+      const req = requestsData.find(r => String(r.id) === String(id));
+      if (!req) return;
+      const code = genCode();
+      const { data: voucher, error: vErr } = await sb.from("hotspot_vouchers").insert({
+        voucher_code: code,
+        customer_name: req.customer_name,
+        phone: req.phone,
+        plan_name: req.plan_name,
+        duration_hours: req.duration_hours,
+        price: req.price,
+        status: "active",
+        activated_at: new Date().toISOString()
+      }).select().single();
+
+      if (vErr) return showToast(`ভাউচার তৈরি হয়নি: ${vErr.message}`);
+      await sb.from("hotspot_requests").update({ status: "approved" }).eq("id", id);
+      renderVoucherCards([voucher]);
+      showToast(`${req.customer_name}-এর ভাউচার (${code}) তৈরি হয়েছে!`);
+      await loadRequests(); await loadLedger();
+    }
+
+    async function rejectRequest(id) {
+      await sb.from("hotspot_requests").update({ status: "rejected" }).eq("id", id);
+      showToast("রিকোয়েস্ট বাতিল করা হয়েছে"); await loadRequests();
+    }
 
     async function createVouchers() {
-      const btn = document.getElementById("createBtn");
       const name = document.getElementById("vName").value.trim() || "অতিথি";
       const phone = document.getElementById("vPhone").value.trim() || null;
       const mac = normalizeMac(document.getElementById("vMac").value);
-      if (mac === "__INVALID__") return showToast("MAC ঠিকানা সঠিক নয় (উদা: AA:BB:CC:DD:EE:FF)");
+      if (mac === "__INVALID__") return showToast("MAC ঠিকানা সঠিক নয়");
       const plan = document.getElementById("vPlan").value.trim() || "দৈনিক";
       const hours = Math.max(parseInt(document.getElementById("vHours").value, 10) || 24, 1);
       const price = Math.max(parseFloat(document.getElementById("vPrice").value) || 0, 0);
       const qty = Math.min(Math.max(parseInt(document.getElementById("vQty").value, 10) || 1, 1), 50);
 
       const rows = Array.from({ length: qty }, (_, i) => ({
-        voucher_code: genCode(),
-        customer_name: qty > 1 ? `${name} #${i + 1}` : name,
-        phone,
-        mac_address: qty === 1 ? mac : null,
-        plan_name: plan,
-        duration_hours: hours,
-        price,
-        status: "unused"
+        voucher_code: genCode(), customer_name: qty > 1 ? `${name} #${i + 1}` : name,
+        phone, mac_address: qty === 1 ? mac : null, plan_name: plan, duration_hours: hours, price, status: "unused"
       }));
-
-      btn.disabled = true;
       const { data, error } = await sb.from("hotspot_vouchers").insert(rows).select();
-      btn.disabled = false;
-
-      if (error) return showToast(`ভাউচার তৈরি করা যায়নি: ${error.message}`);
-
+      if (error) return showToast(`ভাউচার তৈরি হয়নি: ${error.message}`);
       document.getElementById("vMac").value = "";
-      document.getElementById("printGrid").innerHTML = data.map(v => `
-        <div class="ticket">
-          <div style="font-size:12px; color:var(--muted);">আরাফাত ওয়াইফাই ভাউচার</div>
-          <div class="ticket-code">${escapeHtml(v.voucher_code)}</div>
-          <div style="font-size:13.5px;">${escapeHtml(v.plan_name)} • ${v.duration_hours} ঘ. • ৳${v.price}</div>
-          ${v.mac_address ? `<div class="mono" style="margin-top:6px; color:var(--muted);">MAC: ${escapeHtml(v.mac_address)}</div>` : ""}
-        </div>`).join("");
-      showToast(`${data.length}টি ভাউচার তৈরি হয়েছে`);
-      await loadLedger();
+      renderVoucherCards(data);
+      showToast(`${data.length}টি ভাউচার তৈরি হয়েছে`); await loadLedger();
     }
 
-    async function syncAndLoad() {
-      try { await sb.rpc("auto_expire_vouchers"); } catch (_) {}
-      await loadLedger();
-    }
+    async function syncAndLoad() { try { await sb.rpc("auto_expire_vouchers"); } catch (_) {} await loadLedger(); }
 
     async function loadLedger() {
       const { data, error } = await sb.from("hotspot_ledger_summary").select("*").order("voucher_code", { ascending: true });
       if (error) return showToast(`তালিকা লোড হয়নি: ${error.message}`);
       ledgerData = data || [];
-      updateStats();
-      renderTable();
+      updateStats(); renderTable();
     }
 
     function updateStats() {
-      const income = ledgerData.reduce((s, r) => s + Number(r.total_paid || 0), 0);
-      const due = ledgerData.reduce((s, r) => s + Number(r.due_amount || 0), 0);
-      const active = ledgerData.filter(r => r.live_status === "active").length;
-      const expiring = ledgerData.filter(r => r.live_status === "active" && Number(r.remaining_hours) <= 24).length;
-      document.getElementById("statIncome").textContent = `৳${income.toFixed(0)}`;
-      document.getElementById("statDue").textContent = `৳${due.toFixed(0)}`;
-      document.getElementById("statActive").textContent = active;
-      document.getElementById("statExpiring").textContent = expiring;
+      document.getElementById("statIncome").textContent = `৳${ledgerData.reduce((s, r) => s + Number(r.total_paid || 0), 0).toFixed(0)}`;
+      document.getElementById("statDue").textContent = `৳${ledgerData.reduce((s, r) => s + Number(r.due_amount || 0), 0).toFixed(0)}`;
+      document.getElementById("statActive").textContent = ledgerData.filter(r => r.live_status === "active").length;
     }
 
     function renderTable() {
       const filter = document.getElementById("filterStatus").value;
       const q = (document.getElementById("searchInput").value || "").trim().toUpperCase();
       const rows = ledgerData.filter(r => {
-        const matchFilter = filter === "all" ? true : filter === "expiring" ? (r.live_status === "active" && Number(r.remaining_hours) <= 24) : filter === "due" ? Number(r.due_amount) > 0 : r.live_status === filter;
+        const matchFilter = filter === "all" ? true : filter === "due" ? Number(r.due_amount) > 0 : r.live_status === filter;
         const matchQuery = !q || (r.voucher_code || "").toUpperCase().includes(q) || (r.customer_name || "").toUpperCase().includes(q) || (r.mac_address || "").toUpperCase().includes(q);
         return matchFilter && matchQuery;
       });
-
       const tbody = document.getElementById("ledgerBody");
-      if (!rows.length) return (tbody.innerHTML = `<tr><td colspan="10" style="text-align:center; color:var(--muted); padding:22px;">কোনো রেকর্ড পাওয়া যায়নি।</td></tr>`);
-
+      if (!rows.length) return (tbody.innerHTML = `<tr><td colspan="11" style="text-align:center; color:var(--muted); padding:20px;">কোনো রেকর্ড নেই</td></tr>`);
       tbody.innerHTML = rows.map(r => {
-        const st = r.live_status || "unused";
-        const due = Number(r.due_amount || 0);
-        const isSuspended = st === "suspended";
+        const st = r.live_status || "unused"; const due = Number(r.due_amount || 0);
         return `
           <tr>
             <td class="mono"><strong>${escapeHtml(r.voucher_code)}</strong></td>
             <td>${escapeHtml(r.customer_name)}</td>
-            <td class="mono">${r.mac_address ? escapeHtml(r.mac_address) : `<span style="color:#94a3b8;">—</span>`}</td>
+            <td class="mono">${escapeHtml(r.phone || "—")}</td>
+            <td class="mono">${escapeHtml(r.mac_address || "—")}</td>
             <td>${escapeHtml(r.plan_name)}</td>
             <td><span class="badge ${escapeHtml(st)}">${STATUS_BN[st] || st}</span></td>
             <td>${Number(r.remaining_hours || 0).toFixed(1)} ঘ.</td>
             <td>৳${Number(r.total_price || 0)}</td>
             <td>৳${Number(r.total_paid || 0)}</td>
             <td style="font-weight:700; color:${due > 0 ? "#be123c" : "inherit"};">৳${due}</td>
-            <td>
-              <div class="actions">
-                ${st === "unused" ? `<button class="btn btn-primary btn-sm" onclick="activateVoucher('${r.id}')">চালু</button>` : ""}
-                ${due > 0 ? `<button class="btn btn-soft btn-sm" onclick="openPaymentModal('${r.id}', '${escapeHtml(r.voucher_code)}', ${due})">পেমেন্ট</button>` : ""}
-                <button class="btn btn-soft btn-sm" onclick="openMacModal('${r.id}', '${escapeHtml(r.voucher_code)}', '${escapeHtml(r.mac_address || "")}')">MAC</button>
-                ${isSuspended ? `<button class="btn btn-primary btn-sm" onclick="toggleSuspend('${r.id}', false)">রিজিউম</button>` : `<button class="btn btn-warn btn-sm" onclick="toggleSuspend('${r.id}', true)">স্থগিত</button>`}
-                <button class="btn btn-danger btn-sm" onclick="deleteVoucher('${r.id}', '${escapeHtml(r.voucher_code)}')">ডিলিট</button>
-              </div>
+            <td class="actions">
+              ${st === "unused" ? `<button class="btn btn-primary btn-sm" onclick="activateVoucher('${r.id}')">চালু</button>` : ""}
+              ${due > 0 ? `<button class="btn btn-soft btn-sm" onclick="openPaymentModal('${r.id}','${escapeHtml(r.voucher_code)}',${due})">পেমেন্ট</button>` : ""}
+              <button class="btn btn-soft btn-sm" onclick="openMacModal('${r.id}','${escapeHtml(r.voucher_code)}','${escapeHtml(r.mac_address || "")}')">MAC</button>
+              <button class="btn btn-warn btn-sm" onclick="toggleSuspend('${r.id}', ${st !== "suspended"})">${st === "suspended" ? "রিজিউম" : "স্থগিত"}</button>
+              <button class="btn btn-danger btn-sm" onclick="deleteVoucher('${r.id}','${escapeHtml(r.voucher_code)}')">ডিলিট</button>
             </td>
           </tr>`;
       }).join("");
@@ -749,72 +783,46 @@
 
     function openTodayBlocklist() {
       const blocked = ledgerData.filter(r => r.live_status === "expired" || r.live_status === "suspended");
-      const box = document.getElementById("blocklistItems");
-      if (!blocked.length) {
-        box.innerHTML = `<div style="padding:18px; text-align:center; color:var(--muted); background:#f8fafc; border-radius:12px;">আজ ব্লক করার মতো কোনো মেয়াদ শেষ বা স্থগিত ডিভাইস নেই।</div>`;
-      } else {
-        box.innerHTML = blocked.map(r => `
-          <div class="blocklist-item">
-            <div>
-              <strong>${escapeHtml(r.customer_name)}</strong> <span class="mono" style="color:#64748b;">(${escapeHtml(r.voucher_code)})</span>
-              <div class="mono" style="color:#be123c; margin-top:2px;">${r.mac_address ? escapeHtml(r.mac_address) : "MAC যুক্ত করা হয়নি"}</div>
-            </div>
-            <span class="badge ${escapeHtml(r.live_status)}">${STATUS_BN[r.live_status] || r.live_status}</span>
-          </div>`).join("");
-      }
+      document.getElementById("blocklistItems").innerHTML = blocked.length
+        ? blocked.map(r => `<div class="blocklist-item"><div><strong>${escapeHtml(r.customer_name)}</strong> <span class="mono">(${escapeHtml(r.voucher_code)})</span><div class="mono" style="color:#be123c;">${escapeHtml(r.mac_address || "MAC নেই")}</div></div><span class="badge ${escapeHtml(r.live_status)}">${STATUS_BN[r.live_status]}</span></div>`).join("")
+        : `<div style="padding:16px; text-align:center; color:var(--muted);">আজ ব্লক করার মতো কোনো ডিভাইস নেই</div>`;
       document.getElementById("blocklistModal").classList.remove("hidden");
     }
     function closeTodayBlocklist() { document.getElementById("blocklistModal").classList.add("hidden"); }
 
-    async function activateVoucher(id) {
-      const { error } = await sb.from("hotspot_vouchers").update({ activated_at: new Date().toISOString(), status: "active" }).eq("id", id);
-      if (error) showToast(`চালু হয়নি: ${error.message}`); else { showToast("ভাউচার সক্রিয় হয়েছে"); await loadLedger(); }
-    }
-    function openPaymentModal(id, code, due) { activePayVoucherId = id; document.getElementById("payModalSub").textContent = `ভাউচার ${code} • বকেয়া ৳${due}`; document.getElementById("payAmount").value = due; document.getElementById("payNote").value = ""; document.getElementById("paymentModal").classList.remove("hidden"); }
+    async function activateVoucher(id) { await sb.from("hotspot_vouchers").update({ activated_at: new Date().toISOString(), status: "active" }).eq("id", id); showToast("সক্রিয় হয়েছে"); await loadLedger(); }
+    function openPaymentModal(id, code, due) { activePayVoucherId = id; document.getElementById("payModalSub").textContent = `${code} • বকেয়া ৳${due}`; document.getElementById("payAmount").value = due; document.getElementById("paymentModal").classList.remove("hidden"); }
     function closePaymentModal() { activePayVoucherId = null; document.getElementById("paymentModal").classList.add("hidden"); }
     async function submitPayment() {
       const amt = Number(document.getElementById("payAmount").value);
-      const method = document.getElementById("payMethod").value;
-      const note = document.getElementById("payNote").value.trim() || null;
       if (!activePayVoucherId || isNaN(amt) || amt <= 0) return showToast("সঠিক পরিমাণ লিখুন");
-      const { error } = await sb.from("hotspot_payments").insert({ voucher_id: activePayVoucherId, amount_paid: amt, payment_method: method, note });
-      if (error) showToast(`পেমেন্ট সেভ হয়নি: ${error.message}`); else { closePaymentModal(); showToast("পেমেন্ট যুক্ত হয়েছে"); await loadLedger(); }
+      await sb.from("hotspot_payments").insert({ voucher_id: activePayVoucherId, amount_paid: amt, payment_method: document.getElementById("payMethod").value, note: document.getElementById("payNote").value.trim() || null });
+      closePaymentModal(); showToast("পেমেন্ট যুক্ত হয়েছে"); await loadLedger();
     }
-    function openMacModal(id, code, currentMac) { activeMacVoucherId = id; document.getElementById("macModalSub").textContent = `ভাউচার ${code} • খালি রাখলে MAC মুছে যাবে`; document.getElementById("macInput").value = currentMac; document.getElementById("macModal").classList.remove("hidden"); }
+    function openMacModal(id, code, cur) { activeMacVoucherId = id; document.getElementById("macModalSub").textContent = `${code}`; document.getElementById("macInput").value = cur; document.getElementById("macModal").classList.remove("hidden"); }
     function closeMacModal() { activeMacVoucherId = null; document.getElementById("macModal").classList.add("hidden"); }
     async function submitMac() {
-      const normalized = normalizeMac(document.getElementById("macInput").value);
-      if (normalized === "__INVALID__") return showToast("সঠিক MAC ফরম্যাট দিন");
-      const { error } = await sb.from("hotspot_vouchers").update({ mac_address: normalized }).eq("id", activeMacVoucherId);
-      if (error) showToast(`MAC আপডেট হয়নি: ${error.message}`); else { closeMacModal(); showToast("MAC আপডেট হয়েছে"); await loadLedger(); }
+      const m = normalizeMac(document.getElementById("macInput").value);
+      if (m === "__INVALID__") return showToast("সঠিক MAC দিন");
+      await sb.from("hotspot_vouchers").update({ mac_address: m }).eq("id", activeMacVoucherId);
+      closeMacModal(); showToast("MAC আপডেট হয়েছে"); await loadLedger();
     }
-    async function toggleSuspend(id, suspend) {
-      const { error } = await sb.from("hotspot_vouchers").update({ status: suspend ? "suspended" : "active" }).eq("id", id);
-      if (error) showToast(`অবস্থা পরিবর্তন হয়নি: ${error.message}`); else { showToast(suspend ? "স্থগিত করা হয়েছে" : "পুনরায় চালু হয়েছে"); await loadLedger(); }
-    }
-    async function deleteVoucher(id, code) {
-      if (!confirm(`"${code}" ভাউচারটি ডিলিট করবেন?`)) return;
-      const { error } = await sb.from("hotspot_vouchers").delete().eq("id", id);
-      if (error) showToast(`ডিলিট হয়নি: ${error.message}`); else { showToast("ডিলিট হয়েছে"); await loadLedger(); }
-    }
-    async function copyText(text) { try { await navigator.clipboard.writeText(text); showToast("কপি হয়েছে"); } catch { showToast("কপি করা যায়নি"); } }
+    async function toggleSuspend(id, suspend) { await sb.from("hotspot_vouchers").update({ status: suspend ? "suspended" : "active" }).eq("id", id); showToast(suspend ? "স্থগিত হয়েছে" : "চালু হয়েছে"); await loadLedger(); }
+    async function deleteVoucher(id, code) { if (!confirm(`"${code}" ডিলিট করবেন?`)) return; await sb.from("hotspot_vouchers").delete().eq("id", id); showToast("ডিলিট হয়েছে"); await loadLedger(); }
     async function copyBlockedMacs() {
       const macs = [...new Set(ledgerData.filter(r => (r.live_status === "expired" || r.live_status === "suspended") && r.mac_address).map(r => r.mac_address.toUpperCase()))];
-      if (!macs.length) return showToast("ব্লক করার মতো কোনো MAC নেই");
-      await copyText(macs.join("\n"));
-      showToast(`${macs.length}টি MAC কপি হয়েছে`);
+      if (!macs.length) return showToast("ব্লক করার মতো MAC নেই");
+      await navigator.clipboard.writeText(macs.join("\n")); showToast(`${macs.length}টি MAC কপি হয়েছে`);
     }
     function exportCsv() {
-      if (!ledgerData.length) return showToast("এক্সপোর্ট করার মতো ডেটা নেই");
-      const headers = ["voucher_code","customer_name","mac_address","plan_name","live_status","remaining_hours","total_price","total_paid","due_amount"];
-      const lines = [headers.join(","), ...ledgerData.map(r => headers.map(h => `"${String(r[h] ?? "").replace(/"/g, '""')}"`).join(","))];
-      const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = `arafat-wifi-hotspot-${new Date().toISOString().slice(0,10)}.csv`;
-      a.click();
-      showToast("CSV ডাউনলোড হয়েছে");
+      if (!ledgerData.length) return showToast("ডেটা নেই");
+      const h = ["voucher_code","customer_name","phone","mac_address","plan_name","live_status","remaining_hours","total_price","total_paid","due_amount"];
+      const lines = [h.join(","), ...ledgerData.map(r => h.map(k => `"${String(r[k] ?? "").replace(/"/g, '""')}"`).join(","))];
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" }));
+      a.download = `aralink-vouchers-${new Date().toISOString().slice(0,10)}.csv`; a.click();
     }
+
+    loadPublicPlans();
   </script>
 </body>
 </html>
