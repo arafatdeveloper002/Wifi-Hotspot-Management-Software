@@ -1,0 +1,20 @@
+{
+  "name": "ARALINK - ARAFAT TECHNOLOGIES",
+  "short_name": "ARALINK",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b2c6b",
+  "theme_color": "#0b2c6b",
+  "icons": [
+    {
+      "src": "logo.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
