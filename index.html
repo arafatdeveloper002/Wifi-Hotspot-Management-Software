@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0b2c6b" />
   <link rel="manifest" href="manifest.json" />
-<link rel="apple-touch-icon" href="logo.png" />
+  <link rel="apple-touch-icon" href="logo.png" />
   <title>ARALINK WIFI</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -259,6 +259,7 @@
               <select id="reqPlanSelect"></select>
             </div>
             <div class="field"><label>পেমেন্ট নোট / TrxID (ঐচ্ছিক)</label><input id="reqNote" placeholder="যেমন: bKash 8X9A12" /></div>
+            <div class="field"><label>ডিভাইস MAC ঠিকানা (ঐচ্ছিক)</label><input id="reqMac" placeholder="AA:BB:CC:DD:EE:FF" /></div>
           </div>
           <div style="margin-top:14px;">
             <button id="reqSubmitBtn" class="btn btn-primary" style="width:100%;" onclick="submitCustomerRequest()">রিকোয়েস্ট পাঠান</button>
@@ -310,7 +311,7 @@
         <div class="card-head">
           <div>
             <h2 class="card-title">কাস্টমার প্যাকেজ রিকোয়েস্ট</h2>
-            <p class="card-desc">Approve চাপলেই স্বয়ংক্রিয়ভাবে কাস্টমারের নাম, ফোন নম্বর ও প্যাকেজসহ ভাউচার তৈরি হবে</p>
+            <p class="card-desc">Approve চাপলেই স্বয়ংক্রিয়ভাবে কাস্টমারের নাম, ফোন নম্বর, MAC ও প্যাকেজসহ ভাউচার তৈরি হবে</p>
           </div>
           <button class="btn btn-soft btn-sm" onclick="loadRequests()">রিকোয়েস্ট রিফ্রেশ</button>
         </div>
@@ -318,7 +319,7 @@
           <table>
             <thead>
               <tr>
-                <th>নাম</th><th>ফোন</th><th>প্যাকেজ</th><th>মেয়াদ</th><th>মূল্য</th><th>নোট</th><th>স্ট্যাটাস</th><th>অ্যাকশন</th>
+                <th>নাম</th><th>ফোন</th><th>MAC</th><th>প্যাকেজ</th><th>মেয়াদ</th><th>মূল্য</th><th>নোট</th><th>স্ট্যাটাস</th><th>অ্যাকশন</th>
               </tr>
             </thead>
             <tbody id="requestsBody"></tbody>
@@ -574,6 +575,9 @@
     async function submitCustomerRequest() {
       const name = document.getElementById("reqName").value.trim();
       const phone = document.getElementById("reqPhone").value.trim();
+      const mac = normalizeMac(document.getElementById("reqMac").value);
+      if (mac === "__INVALID__") return showToast("MAC ঠিকানা সঠিক নয় (যেমন: AA:BB:CC:DD:EE:FF)");
+
       const planId = document.getElementById("reqPlanSelect").value;
       const note = document.getElementById("reqNote").value.trim() || null;
       if (!name || !phone || !planId) return showToast("নাম, ফোন নম্বর ও প্যাকেজ সিলেক্ট করুন");
@@ -583,13 +587,14 @@
       const btn = document.getElementById("reqSubmitBtn");
       btn.disabled = true;
       const { error } = await sb.from("hotspot_requests").insert({
-        customer_name: name, phone, plan_name: plan.plan_name,
+        customer_name: name, phone, mac_address: mac, plan_name: plan.plan_name,
         duration_hours: plan.duration_hours, price: plan.price, payment_note: note, status: "pending"
       });
       btn.disabled = false;
       if (error) return showToast(`রিকোয়েস্ট পাঠানো যায়নি: ${error.message}`);
       document.getElementById("reqName").value = "";
       document.getElementById("reqPhone").value = "";
+      document.getElementById("reqMac").value = "";
       document.getElementById("reqNote").value = "";
       showToast("আপনার প্যাকেজ রিকোয়েস্ট জমা হয়েছে!");
     }
@@ -666,11 +671,12 @@
       requestsData = data || [];
       document.getElementById("statPendingReq").textContent = requestsData.filter(r => r.status === "pending").length;
       const body = document.getElementById("requestsBody");
-      if (!requestsData.length) return (body.innerHTML = `<tr><td colspan="8" style="text-align:center; color:var(--muted);">কোনো রিকোয়েস্ট নেই</td></tr>`);
+      if (!requestsData.length) return (body.innerHTML = `<tr><td colspan="9" style="text-align:center; color:var(--muted);">কোনো রিকোয়েস্ট নেই</td></tr>`);
       body.innerHTML = requestsData.map(r => `
         <tr>
           <td><strong>${escapeHtml(r.customer_name)}</strong></td>
           <td class="mono">${escapeHtml(r.phone)}</td>
+          <td class="mono">${escapeHtml(r.mac_address || "—")}</td>
           <td>${escapeHtml(r.plan_name)}</td>
           <td>${r.duration_hours} ঘ.</td>
           <td>৳${Number(r.price)}</td>
@@ -693,6 +699,7 @@
         voucher_code: code,
         customer_name: req.customer_name,
         phone: req.phone,
+        mac_address: req.mac_address || null,
         plan_name: req.plan_name,
         duration_hours: req.duration_hours,
         price: req.price,
@@ -827,11 +834,11 @@
     loadPublicPlans();
   </script>
   <script>
-  if ("serviceWorker" in navigator) {
-    window.addEventListener("load", () => {
-      navigator.serviceWorker.register("/sw.js").catch(() => {});
-    });
-  }
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("/sw.js").catch(() => {});
+      });
+    }
   </script>
 </body>
 </html>
